@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 font-body;
+}
+
+/*
+  Subtle cheetah-print accent.
+  Used sparingly as a thin divider strip and a small tag corner — never
+  as a full background — so it reads as a chic material detail rather
+  than a loud pattern.
+*/
+.cheetah-print {
+  background-color: #eaddc7;
+  background-image:
+    radial-gradient(ellipse 5px 4px at 10% 30%, #78350f 40%, transparent 41%),
+    radial-gradient(ellipse 4px 3px at 25% 70%, #78350f 40%, transparent 41%),
+    radial-gradient(ellipse 6px 4px at 45% 20%, #78350f 40%, transparent 41%),
+    radial-gradient(ellipse 4px 5px at 60% 65%, #78350f 40%, transparent 41%),
+    radial-gradient(ellipse 5px 4px at 80% 25%, #78350f 40%, transparent 41%),
+    radial-gradient(ellipse 4px 3px at 95% 60%, #78350f 40%, transparent 41%);
+  background-size: 60px 40px;
+  background-repeat: repeat;
+}
+
+.cheetah-strip {
+  height: 6px;
+  opacity: 0.55;
+}
+
+/* focus ring consistent with the brown palette, keeps keyboard nav visible */
+:focus-visible {
+  outline: 2px solid #78350f;
+  outline-offset: 2px;
+}

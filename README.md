@@ -1,0 +1,74 @@
+# Dermadupe
+
+A search-first skincare dupe finder. No cart, no checkout, no admin panel —
+just a search bar that maps a luxury product to its closest ingredient-matched
+alternative, prioritizing Indian skincare brands.
+
+## Folder structure
+
+```
+dermadupe/
+├── frontend/            React (Vite) + Tailwind — the search UI
+├── backend-node/        Express API gateway — proxies search to Python
+├── python-service/      FastAPI — TF-IDF + K-means clustering engine
+├── data/
+│   └── mock_products.json   Shared mock dataset (seeded into Mongo + used by Python)
+└── README.md
+```
+
+**Request flow:** React → Express (`/api/search`) → FastAPI (`/cluster/search`) →
+TF-IDF/K-means match → Indian dupe (or International/global fallback) → back to React.
+
+## 1. Python data mining service
+
+```bash
+cd python-service
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+Runs at `http://localhost:8000`. Check `GET /health` to confirm the dataset
+loaded and clustering ran. Try `GET /cluster/search?q=laneige`.
+
+## 2. Node.js API gateway
+
+```bash
+cd backend-node
+npm install
+cp .env.example .env
+# edit .env: set MONGODB_URI to your MongoDB Atlas connection string
+npm run seed     # loads /data/mock_products.json into Atlas
+npm run dev      # starts on http://localhost:5000
+```
+
+Note: the seed script populates MongoDB for persistence/records, but live
+search results come from the Python service's in-memory dataset (same JSON
+file), so the app works end-to-end even before you seed Mongo.
+
+## 3. React frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Runs at `http://localhost:5173`. If your Express gateway isn't on port 5000,
+create `frontend/.env` with:
+
+```
+VITE_API_URL=http://localhost:5000/api/search
+```
+
+## Start order
+
+1. `python-service` (port 8000)
+2. `backend-node` (port 5000)
+3. `frontend` (port 5173)
+
+Then open `http://localhost:5173` and search for any brand in the mock
+dataset — e.g. **Laneige**, **COSRX**, **The Ordinary**, **Kiehl's**, or
+**Supergoop** — to see Indian alternatives (Minimalist, Dot & Key, Plum, Fae
+Beauty) surfaced first.

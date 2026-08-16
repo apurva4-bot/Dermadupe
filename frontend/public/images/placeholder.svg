@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf7f4" />
+      <stop offset="100%" stop-color="#efe5dc" />
+    </linearGradient>
+    <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#78350f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  
+  <!-- Soft Warm Background -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="200" r="140" fill="#f7ede2" opacity="0.6"/>
+
+  <!-- Aesthetic Skincare Bottle Graphic -->
+  <g filter="url(#shadow)" transform="translate(140, 90)">
+    <!-- Dropper Cap -->
+    <rect x="42" y="10" width="36" height="30" rx="4" fill="url(#capGrad)"/>
+    <rect x="52" y="0" width="16" height="12" rx="4" fill="#78350f"/>
+    <!-- Collar -->
+    <rect x="36" y="40" width="48" height="12" rx="2" fill="#d97706"/>
+    <!-- Bottle Body -->
+    <rect x="20" y="52" width="80" height="160" rx="16" fill="url(#bottleGrad)"/>
+    <!-- Minimalist Label -->
+    <rect x="30" y="80" width="60" height="95" rx="6" fill="#fdfbf7" opacity="0.95"/>
+    <rect x="40" y="98" width="40" height="4" rx="2" fill="#78350f"/>
+    <rect x="44" y="110" width="32" height="3" rx="1.5" fill="#b45309" opacity="0.7"/>
+    <rect x="48" y="118" width="24" height="2" rx="1" fill="#78350f" opacity="0.4"/>
+    <!-- Leaf / Botanical Icon on Label -->
+    <path d="M60 142 C50 135 48 152 60 155 C72 152 70 135 60 142 Z" fill="#78350f" opacity="0.6"/>
+  </g>
+  
+  <!-- Subtle Brand Overlay -->
+  <text x="200" y="325" font-family="'Work Sans', sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#78350f" text-anchor="middle" opacity="0.8">DERMADUPE MATCH</text>
+  <text x="200" y="345" font-family="'Work Sans', sans-serif" font-size="11" font-weight="400" letter-spacing="1" fill="#92400e" text-anchor="middle" opacity="0.6">Ingredients Matched Product</text>
+</svg>
