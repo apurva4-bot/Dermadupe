@@ -1,8 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/search";
-const SUGGEST_URL = API_URL.replace(/\/api\/search$/, "/api/search/suggest");
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://dermadupe-python.onrender.com/cluster/search";
+
+const SUGGEST_URL =
+  API_URL.replace(/\/cluster\/search$/, "/cluster/suggest");
 
 const FALLBACK_LABEL = {
   same_cluster_indian: "Indian alternatives in the same ingredient cluster",
