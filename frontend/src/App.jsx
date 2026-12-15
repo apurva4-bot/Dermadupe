@@ -5,8 +5,12 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   "https://dermadupe-python.onrender.com/cluster/search";
 
-const SUGGEST_URL =
-  API_URL.replace(/\/cluster\/search$/, "/cluster/suggest");
+// FastAPI serves suggestions at /cluster/suggest, the Node gateway at
+// /api/search/suggest. API_URL may point at either one.
+const SEARCH_URL = API_URL.replace(/\/+$/, "");
+const SUGGEST_URL = SEARCH_URL.endsWith("/cluster/search")
+  ? SEARCH_URL.replace(/search$/, "suggest")
+  : `${SEARCH_URL}/suggest`;
 
 const FALLBACK_LABEL = {
   same_cluster_indian: "Indian alternatives in the same ingredient cluster",
