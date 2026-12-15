@@ -17,7 +17,36 @@ dermadupe/
 ```
 
 **Request flow:** React → Express (`/api/search`) → FastAPI (`/cluster/search`) →
-TF-IDF/K-means match → Indian dupe (or International/global fallback) → back to React.
+dupes → back to React.
+
+A dupe is the same product type, cheaper, and at least a 30% ingredient match (TF-IDF
+cosine similarity). Indian products come first. K-means groups products into ingredient
+families and does not limit results.
+
+## Pages
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/search?q=` | Search results |
+| `/products` | All products, with filters |
+| `/products/:slug` | One product and its dupes |
+| `/brands`, `/concerns` | Browse by brand or skin concern |
+| `/how-it-works`, `/about`, `/contact` | Information |
+
+Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
+`frontend/vercel.json` makes direct links to these pages work on Vercel.
+
+Product photos load from each brand's own website (`image`), next to a link to the source
+page (`product_url`). Leave `image` empty if there is no confirmed photo.
+
+## Tests
+
+```bash
+cd python-service
+pip install -r requirements-dev.txt
+pytest
+```
 
 ## 1. Python data mining service
 

@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
+import productRoutes from "./routes/products.js";
 import searchRoutes from "./routes/search.js";
 
 const app = express();
@@ -12,6 +13,7 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/search", searchRoutes);
+app.use("/api/products", productRoutes);
 
 app.listen(PORT, () => {
   console.log(`Dermadupe API gateway running on http://localhost:${PORT}`);

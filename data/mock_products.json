@@ -9,7 +9,8 @@
     "concerns": ["Dullness", "Barrier Repair", "Hydration"],
     "skin_types": ["All", "Dry", "Combination"],
     "key_benefits": "Hailey Bieber's signature dew serum for a plumper, glowing skin barrier.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/glaze-2000x2000_1.png?v=1737168098&width=600",
+    "product_url": "https://www.rhodeskin.com/products/peptide-glazing-fluid"
   },
   {
     "name": "Barrier Restore Cream",
@@ -21,7 +22,8 @@
     "concerns": ["Barrier Repair", "Dryness", "Sensitive Skin"],
     "skin_types": ["Dry", "Sensitive", "Combination"],
     "key_benefits": "Rich nutrient cream that restores moisture barrier and comforts distressed skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/brc-2000x2000_1.png?v=1677822162&width=600",
+    "product_url": "https://www.rhodeskin.com/products/barrier-restore-cream"
   },
   {
     "name": "Peptide Lip Treatment",
@@ -33,7 +35,8 @@
     "concerns": ["Dry Lips", "Flakiness", "Plumping"],
     "skin_types": ["All"],
     "key_benefits": "Nourishing lip treatment that leaves lips naturally pillowy and hydrated.",
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/main-png-2000x2000_unscented.png?v=1705598678&width=600",
+    "product_url": "https://www.rhodeskin.com/products/peptide-lip-treatment"
   },
   {
     "name": "Foaming Face Wash",
@@ -45,7 +48,7 @@
     "concerns": ["Cleansing", "Oil Control", "Hydration"],
     "skin_types": ["All", "Normal", "Combination"],
     "key_benefits": "Luxurious lightweight foam that cleanses without stripping natural oils.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": ""
   },
   {
     "name": "Vanilla Milk Toner",
@@ -57,7 +60,8 @@
     "concerns": ["Hydration", "Barrier Repair", "Redness"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "Alcohol-free milky toner that soothes skin and minimizes pore appearance.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0662/4598/4498/products/KS_Vanilla-Milk-Toner_Ecomm-Pink_01.jpg?v=1676681091&width=600",
+    "product_url": "https://kyliecosmetics.com/products/vanilla-milk-toner"
   },
   {
     "name": "Fat Water Pore-Refining Toner Serum",
@@ -69,7 +73,8 @@
     "concerns": ["Pore Care", "Hyperpigmentation", "Oil Control"],
     "skin_types": ["Oily", "Combination", "All"],
     "key_benefits": "2-in-1 toner serum hybrid that tightens pores, fades dark spots, and controls shine.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0341/3458/9485/products/47151.jpg?v=1789408819&width=600",
+    "product_url": "https://fentybeauty.com/products/fat-water-niacinamide-pore-refining-toner-serum-with-barbados-cherry"
   },
   {
     "name": "Hydra Vizor Invisible Sunscreen SPF 30",
@@ -81,7 +86,8 @@
     "concerns": ["Sun Protection", "Hyperpigmentation", "Dryness"],
     "skin_types": ["All", "Combination", "Normal"],
     "key_benefits": "Refillable oil-free moisturizer SPF that looks invisible on all skin tones.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0341/3458/9485/files/FS_FA20_T2PRODUCT_DOTCOM_MOISTURIZER_CLOSED_1200x1500_06b70418-4477-4c62-a3d1-8dc9be48fe8b.jpg?v=1789408982&width=600",
+    "product_url": "https://fentybeauty.com/products/hydra-vizor-invisible-moisturizer-broad-spectrum-spf-30-sunscreen-with-niacinamide-kalahari-melon-us"
   },
   {
     "name": "Skin Perfecting 2% BHA Liquid Exfoliant",
@@ -93,7 +99,8 @@
     "concerns": ["Acne & Blemishes", "Blackheads", "Uneven Texture"],
     "skin_types": ["Oily", "Combination", "Acne-Prone"],
     "key_benefits": "Cult-favorite leave-on exfoliant that unclogs pores, clears breakouts, and smooths wrinkles.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0709/4118/0185/files/655439020107_Cover.jpg?v=1756970986&width=600",
+    "product_url": "https://www.paulaschoice.in/products/skin-perfecting-2-bha-liquid-exfoliant"
   },
   {
     "name": "Niacinamide 10% + Zinc 1%",
@@ -105,7 +112,8 @@
     "concerns": ["Acne & Blemishes", "Oil Control", "Hyperpigmentation"],
     "skin_types": ["Oily", "Combination", "Sensitive"],
     "key_benefits": "High-strength vitamin and mineral formula targeting blemishes and oiliness.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dwce8a7cdf/Images/products/The%20Ordinary/rdn-niacinamide-10pct-zinc-1pct-30ml.png?sw=860&sh=860&sm=fit",
+    "product_url": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
   },
   {
     "name": "AHA 30% + BHA 2% Peeling Solution",
@@ -117,7 +125,8 @@
     "concerns": ["Exfoliation", "Dullness", "Uneven Texture"],
     "skin_types": ["Oily", "Combination"],
     "key_benefits": "10-minute exfoliating facial solution for clearer, radiant-looking skin.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dwdf7a6213/Images/products/The%20Ordinary/rdn-aha-30pct-bha-2pct-peeling-solution-30ml.png?sw=860&sh=860&sm=fit",
+    "product_url": "https://theordinary.com/en-us/aha-30-bha-2-peeling-solution-exfoliator-100400.html"
   },
   {
     "name": "Glycolic Acid 7% Toning Solution",
@@ -129,7 +138,8 @@
     "concerns": ["Dullness", "Uneven Texture", "Exfoliation"],
     "skin_types": ["All", "Combination"],
     "key_benefits": "Mild exfoliating toner to boost skin clarity and texture over time.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dw8b57fa2b/Images/products/The%20Ordinary/ord-glyc-acid-7pct-100ml-Aug-UPC.png?sw=860&sh=860&sm=fit",
+    "product_url": "https://theordinary.com/en-us/glycolic-acid-7-exfoliating-toner-100418.html"
   },
   {
     "name": "Snail 96 Mucin Power Essence",
@@ -141,7 +151,8 @@
     "concerns": ["Hydration", "Barrier Repair", "Dullness"],
     "skin_types": ["Dry", "Sensitive", "All"],
     "key_benefits": "K-beauty staple with 96% snail mucin for deep repair and glassy hydration.",
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/james_800x1067_1_1_4e9750cc-2cd6-4817-ace5-be2305a85806.jpg?v=1763111577&width=600",
+    "product_url": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence-new-original"
   },
   {
     "name": "Advanced Snail 92 All in One Cream",
@@ -153,7 +164,8 @@
     "concerns": ["Barrier Repair", "Hydration", "Anti-Aging"],
     "skin_types": ["Dry", "Combination", "Sensitive"],
     "key_benefits": "Gel cream enriched with 92% snail mucin to soothe and nourish smooth skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/snail_cream_thumbnail.png?v=1748420673&width=600",
+    "product_url": "https://www.cosrx.com/products/advanced-snail-92-all-in-one-cream"
   },
   {
     "name": "Low pH Good Morning Gel Cleanser",
@@ -165,7 +177,8 @@
     "concerns": ["Acne & Blemishes", "Oil Control", "Cleansing"],
     "skin_types": ["Oily", "Sensitive", "Combination"],
     "key_benefits": "Gentle low pH botanical cleanser that refreshes skin without irritation.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/low-ph-good-morning-gel-cleanser-cosrx-official-1.jpg?v=1768785801&width=600",
+    "product_url": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser"
   },
   {
     "name": "Lip Sleeping Mask",
@@ -177,7 +190,8 @@
     "concerns": ["Dry Lips", "Hydration", "Flakiness"],
     "skin_types": ["All"],
     "key_benefits": "Overnight lip mask that melts away dead skin cells to reveal supple lips.",
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/LSM_Berry_Infographic_2000x2000Product1_1.jpg?v=1785772326&width=600",
+    "product_url": "https://us.laneige.com/products/lip-sleeping-mask"
   },
   {
     "name": "Water Bank Blue Hyaluronic Cream",
@@ -189,7 +203,8 @@
     "concerns": ["Hydration", "Barrier Repair", "Dryness"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "Intense barrier-reinforcing cream featuring micro-sized blue hyaluronic acid.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/LN_WBCM_24AD_Product_02.jpg?v=1703778486&width=600",
+    "product_url": "https://us.laneige.com/products/water-bank-blue-hyaluronic-cream-moisturizer"
   },
   {
     "name": "Hydrating Facial Cleanser",
@@ -201,7 +216,8 @@
     "concerns": ["Barrier Repair", "Dryness", "Sensitive Skin"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "Non-foaming lotion cleanser with 3 essential ceramides and hyaluronic acid.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/cleansers/hydrating-facial-cleanser/photos/2025/hydrating-facial-cleanser_front.jpg?rev=0dbda3ea882842279d59341505ad4a93&w=500&hash=3518E104ABDCB3E8F097C0810EFFCFB6",
+    "product_url": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser"
   },
   {
     "name": "Moisturizing Cream",
@@ -213,7 +229,8 @@
     "concerns": ["Dryness", "Barrier Repair", "Eczema-Prone"],
     "skin_types": ["Dry", "Very Dry", "Sensitive"],
     "key_benefits": "Rich non-greasy cream delivering 24-hour hydration and ceramide protection.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v4/moisturizing-cream/cerave_moisturizing_cream_16oz_jar_front-700x700-v3.jpg?rev=7e37e9cc45754615b1532d77df5a0b52",
+    "product_url": "https://www.cerave.com/skincare/moisturizers/moisturizing-cream"
   },
   {
     "name": "Anthelios Ultra Light Fluid SPF 60",
@@ -225,7 +242,7 @@
     "concerns": ["Sun Protection", "Sensitive Skin", "Oil Control"],
     "skin_types": ["Sensitive", "Oily", "Combination"],
     "key_benefits": "Dermatologist-recommended ultra-light matte finish sunscreen for sensitive skin.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": ""
   },
   {
     "name": "Cicaplast Baume B5+",
@@ -237,7 +254,7 @@
     "concerns": ["Barrier Repair", "Redness", "Irritation"],
     "skin_types": ["Sensitive", "Dry", "Compromised"],
     "key_benefits": "Multi-purpose soothing balm that accelerates barrier recovery and calms irritation.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": ""
   },
   {
     "name": "Protini Polypeptide Cream",
@@ -249,7 +266,8 @@
     "concerns": ["Anti-Aging", "Firmness", "Uneven Texture"],
     "skin_types": ["All", "Combination", "Dry"],
     "key_benefits": "Protein moisturizer combining 9 signal peptides to revive firm, youthful skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dw11038bcb/products/images/PLP-primary-image/Protini-Cream.png?sw=540&sh=540&sm=fit",
+    "product_url": "https://www.drunkelephant.com/collections/moisturizers/protini-polypeptide-firming-refillable-moisturizer-999DE00000103.html"
   },
   {
     "name": "Watermelon Glow Niacinamide Dew Drops",
@@ -261,7 +279,8 @@
     "concerns": ["Dullness", "Hyperpigmentation", "Hydration"],
     "skin_types": ["All", "Combination", "Dry"],
     "key_benefits": "Highlighting serum formulation that brightens and hydrates without mica or glitter.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0543/8301/files/10_21_2410_21_24_WM_DEWDROPS-_1.jpg?v=1762197997&width=600",
+    "product_url": "https://www.glowrecipe.com/products/watermelon-glow-niacinamide-dew-drops"
   },
   {
     "name": "The Water Cream",
@@ -273,7 +292,8 @@
     "concerns": ["Pore Care", "Oil Control", "Hydration"],
     "skin_types": ["Oily", "Combination", "Normal"],
     "key_benefits": "Oil-free clarifying water cream that bursts into skin-improving hydration.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0949/3328/7221/files/TheWaterCream-pdp-Aug26-Omi-FullSize-MainImage-1200x1200.jpg?v=1788786247&width=600",
+    "product_url": "https://www.tatcha.com/products/the-water-cream-lightweight-moisturizer"
   },
   {
     "name": "Ultra Facial Cream",
@@ -285,7 +305,8 @@
     "concerns": ["Hydration", "Barrier Repair", "Dryness"],
     "skin_types": ["Dry", "Sensitive", "All"],
     "key_benefits": "Iconic lightweight moisturizer providing 24-hour hydration in extreme conditions.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0664/1287/1723/files/3605970720858_1_e7684101-09df-4415-a24c-91dd44c4d2e6.jpg?v=1793007797&width=600",
+    "product_url": "https://www.kiehls.in/products/kiehls-ultra-facial-cream-with-24-hour-hydration-moisturizer-for-softer-hydrated-skin-435017"
   },
   {
     "name": "Green Tea Seed Hyaluronic Serum",
@@ -297,7 +318,8 @@
     "concerns": ["Hydration", "Barrier Repair", "Dryness"],
     "skin_types": ["Dry", "Combination", "Sensitive"],
     "key_benefits": "Moisture-barrier serum packed with Jeju green tea tri-biotics and hyaluronic acid.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_IF_GT-HS_Packshot_2024_01_1080x1080_1b6524d9-595a-42a0-b57f-4532b11278cb_1.jpg?v=1775044946&width=600",
+    "product_url": "https://us.innisfree.com/products/green-tea-seed-hyaluronic-serum"
   },
   {
     "name": "Relief Sun : Rice + Probiotics SPF 50+",
@@ -309,7 +331,8 @@
     "concerns": ["Sun Protection", "Sensitive Skin", "Hydration"],
     "skin_types": ["Sensitive", "Dry", "Combination"],
     "key_benefits": "Viral Korean organic sunscreen that feels like a moisturizing cream with zero white cast.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/03_0805__-_ROW.jpg?v=1787196277&width=600",
+    "product_url": "https://beautyofjoseon.com/"
   },
   {
     "name": "Heartleaf 77% Soothing Toner",
@@ -321,7 +344,8 @@
     "concerns": ["Redness", "Acne & Blemishes", "Sensitive Skin"],
     "skin_types": ["Sensitive", "Acne-Prone", "Combination"],
     "key_benefits": "Calming Korean toner formulated with 77% heartleaf extract to soothe inflammation.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-heartleaf-77-soothing-toner-1239193744.jpg?v=1779181932&width=600",
+    "product_url": "https://anua.com/products/heartleaf-77-soothing-toner"
   },
   {
     "name": "Sensibio H2O Micellar Water",
@@ -333,7 +357,8 @@
     "concerns": ["Cleansing", "Sensitive Skin", "Redness"],
     "skin_types": ["Sensitive", "All"],
     "key_benefits": "Iconic soothing micellar cleansing water that respects sensitive skin barriers.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://back-ac-prod.bioderma.com/media/catalog/product/cache/355e55151f8a1cc6e022939233a36340/4/3/436bf3f5abfb6de186664c8fe8fd8fab5210d883248b22ea64717050dfb9da82-_7b171692_7d__7bbio_sensibio_h2o_7d__7b28709a_7d.png",
+    "product_url": "https://www.bioderma.us/all-products/sensibio/h2o-micellar-water"
   },
   {
     "name": "Cicalfate+ Restorative Protective Cream",
@@ -345,7 +370,7 @@
     "concerns": ["Barrier Repair", "Irritation", "Post-Procedure Care"],
     "skin_types": ["Sensitive", "Compromised", "Dry"],
     "key_benefits": "Rich restorative cream that creates a protective barrier over damaged skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": ""
   },
   {
     "name": "Sun Oil Control SPF 50",
@@ -357,7 +382,8 @@
     "concerns": ["Oil Control", "Sun Protection", "Acne & Blemishes"],
     "skin_types": ["Oily", "Acne-Prone", "Combination"],
     "key_benefits": "8-hour anti-shine oil control sunscreen gel-cream with dry touch finish.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/eucerin%20relaunch%20media/eucerin/local/gb/products/sun/oil-control/uk_en_ecn_69767_sun_oil_control_spf50_sales%20visual_1_product%20withml.png?rx=0&ry=0&rw=2000&rh=2000&hash=4DF2421143F96342DDE6D99D6023AAD0",
+    "product_url": "https://www.eucerin.co.uk/products/sun-protection/sun-gel-creme-dry-touch-spf-50plus"
   },
   {
     "name": "10% Niacinamide Face Serum",
@@ -369,7 +395,8 @@
     "concerns": ["Acne & Blemishes", "Oil Control", "Hyperpigmentation"],
     "skin_types": ["Oily", "Combination", "Sensitive"],
     "key_benefits": "Pure 10% Niacinamide formulation with Zinc PCA for pore clarification and oil balance.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0410/9608/5665/files/Nia10New.png?v=1721398127&width=600",
+    "product_url": "https://beminimalist.co/products/niacinamide-10-with-matmarine"
   },
   {
     "name": "2% Salicylic Acid Serum",
@@ -381,7 +408,8 @@
     "concerns": ["Acne & Blemishes", "Blackheads", "Pore Care"],
     "skin_types": ["Oily", "Acne-Prone", "Combination"],
     "key_benefits": "BHA serum that penetrates deep into pores to dissolve sebum and clear blackheads.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0410/9608/5665/products/SalicylicAcid2_1200-1-min.png?v=1646458899&width=600",
+    "product_url": "https://beminimalist.co/products/salicylic-acid-2"
   },
   {
     "name": "2% Snail Mucin Repair Serum",
@@ -393,7 +421,7 @@
     "concerns": ["Hydration", "Barrier Repair", "Dullness"],
     "skin_types": ["Dry", "Sensitive", "All"],
     "key_benefits": "Concentrated 95% Snail Mucin filtrate to repair moisture barrier and soothe skin.",
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+    "image": ""
   },
   {
     "name": "Ceramide 0.3% Barrier Repair Cream",
@@ -405,7 +433,8 @@
     "concerns": ["Barrier Repair", "Hydration", "Dryness"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "Barrier repair cream with 5 essential ceramides, squalane, and madecassoside.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0410/9608/5665/files/Ceramide_Madecassoside.png?v=1721398128&width=600",
+    "product_url": "https://beminimalist.co/products/ceramides-0-3-madecassoside"
   },
   {
     "name": "Sunscreen Matte Gel SPF 50",
@@ -417,19 +446,20 @@
     "concerns": ["Sun Protection", "Oil Control", "Matte Finish"],
     "skin_types": ["Oily", "Combination"],
     "key_benefits": "Broad-spectrum SPF 50 PA++++ gel that leaves zero white cast and controls oil.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": ""
   },
   {
     "name": "Maleic Bond Repair Serum",
     "brand": "Minimalist",
-    "category": "Serums",
+    "category": "Hair Care",
     "origin": "Indian",
     "price_inr": 499,
     "ingredients": "water maleic acid transglutaminase amino acids hydrolysed wheat protein glycerin",
-    "concerns": ["Barrier Repair", "Damage Repair"],
+    "concerns": ["Damage Repair"],
     "skin_types": ["All"],
     "key_benefits": "Advanced bond repair treatment that restores damaged structural bonds.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0410/9608/5665/files/MaleSerumNew.jpg?v=1756806726&width=600",
+    "product_url": "https://beminimalist.co/products/maleic-bond-repair-complex-05"
   },
   {
     "name": "Watermelon Cooling Sunscreen SPF 50",
@@ -441,7 +471,8 @@
     "concerns": ["Sun Protection", "Hydration", "Cooling Effect"],
     "skin_types": ["All", "Combination", "Oily"],
     "key_benefits": "Cooling sunscreen gel with watermelon extract and niacinamide for radiant sun defense.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/80ml.jpg?v=1793277172&width=600",
+    "product_url": "https://www.dotandkey.com/products/watermelon-cooling-spf-50-face-sunscreen"
   },
   {
     "name": "Vitamin C Superglow Face Serum",
@@ -453,7 +484,8 @@
     "concerns": ["Dullness", "Hyperpigmentation", "Hydration"],
     "skin_types": ["All", "Combination", "Dry"],
     "key_benefits": "Dual Vitamin C + Niacinamide serum for instant glow and fading dark spots.",
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/1-1_b4ae866f-e0a8-43d1-971f-1d143d76f01c.jpg?v=1761888942&width=600",
+    "product_url": "https://www.dotandkey.com/products/dot-key-10-vitamin-c-e-5-niacinamide-serum-for-glowing-skin-beginner-friendly"
   },
   {
     "name": "Barrier Repair Face Cream",
@@ -465,7 +497,8 @@
     "concerns": ["Barrier Repair", "Dryness", "Redness"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "5-ceramide moisture cream that soothes redness and rebuilds compromised skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/1-175g.jpg?v=1789649901&width=600",
+    "product_url": "https://www.dotandkey.com/products/dot-key-ceramides-hyaluronic-hydrating-face-cream-i-repairs-skin-barrier-intense-moisturization-sensitive-dry-skin-fragrance-free"
   },
   {
     "name": "Cica Night Gel",
@@ -477,7 +510,8 @@
     "concerns": ["Acne & Blemishes", "Redness", "Oil Control"],
     "skin_types": ["Oily", "Acne-Prone", "Sensitive"],
     "key_benefits": "Overnight cooling gel with cica and tea tree to calm breakouts while sleeping.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0361/8553/8692/files/1_13358df5-bd1f-4c6b-897e-bfdd5e9b9fab.jpg?v=1793277240&width=600",
+    "product_url": "https://www.dotandkey.com/products/cica-calming-skin-renewing-night-gel"
   },
   {
     "name": "Overnight Lip Mask",
@@ -489,7 +523,7 @@
     "concerns": ["Dry Lips", "Hydration"],
     "skin_types": ["All"],
     "key_benefits": "Melting balm with Hyaluronic Acid and berry extract to repair chapped lips.",
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600"
+    "image": ""
   },
   {
     "name": "15% Vitamin C Glow Serum",
@@ -501,7 +535,8 @@
     "concerns": ["Hyperpigmentation", "Dullness", "Antioxidant Defense"],
     "skin_types": ["All", "Combination", "Dry"],
     "key_benefits": "Pure Ethyl Ascorbic Acid serum with Japanese Mandarin for luminous skin tone.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0390/2985/files/Listing_1st_Tile_Vit_C_15_Serum_30ml_1001x1001_px.webp?v=1776943410&width=600",
+    "product_url": "https://plumgoodness.com/products/vitamin-c-face-serum"
   },
   {
     "name": "Green Tea Pore Clarifying Face Wash",
@@ -513,7 +548,8 @@
     "concerns": ["Acne & Blemishes", "Oil Control", "Cleansing"],
     "skin_types": ["Oily", "Acne-Prone", "Combination"],
     "key_benefits": "Soap-free foaming cleanser with green tea antioxidants and gentle AHA exfoliation.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0390/2985/files/Listing_1st_Tile_GT_FW_150ml_1001x1001_px.webp?v=1779351297&width=600",
+    "product_url": "https://plumgoodness.com/products/green-tea-pore-cleansing-face-wash"
   },
   {
     "name": "2% Niacinamide Serum with Rice Water",
@@ -525,7 +561,7 @@
     "concerns": ["Dullness", "Barrier Repair", "Hydration"],
     "skin_types": ["Sensitive", "Dry", "All"],
     "key_benefits": "Gentle 2% Niacinamide formula enriched with Japanese Rice Water for clear glow.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": ""
   },
   {
     "name": "Vitamin E Lip Sleeping Balm",
@@ -537,7 +573,7 @@
     "concerns": ["Dry Lips", "Hydration", "Flakiness"],
     "skin_types": ["All"],
     "key_benefits": "Ultra-rich Vitamin E & Shea Butter lip mask for soft, supple lips overnight.",
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600"
+    "image": ""
   },
   {
     "name": "BHA 2% Salicylic Acid Serum",
@@ -549,7 +585,8 @@
     "concerns": ["Acne & Blemishes", "Blackheads", "Oil Control"],
     "skin_types": ["Oily", "Acne-Prone"],
     "key_benefits": "Dual BHA + Niacinamide action to unclog pores and prevent breakout marks.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0712/5621/1737/files/01_050fd41d-53af-4b7c-a388-8be024e34b28.webp?v=1782463443&width=600",
+    "product_url": "https://thedeconstruct.in/products/pore-control-serum"
   },
   {
     "name": "10% Niacinamide + 0.3% Alpha Arbutin Serum",
@@ -561,7 +598,8 @@
     "concerns": ["Hyperpigmentation", "Dark Spots", "Dullness"],
     "skin_types": ["All", "Combination"],
     "key_benefits": "Supercharged spot-correcting serum to fade stubborn hyperpigmentation marks.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0712/5621/1737/files/final-resized-imagesArtboard-5.webp?v=1779360865&width=600",
+    "product_url": "https://thedeconstruct.in/products/niacinamide-and-alpha-arbutin-brightening-serum"
   },
   {
     "name": "Ceramide Super Glow Moisturizer",
@@ -573,7 +611,8 @@
     "concerns": ["Barrier Repair", "Dullness", "Hydration"],
     "skin_types": ["Dry", "Combination", "Normal"],
     "key_benefits": "Dewy barrier cream that delivers intense moisture and luminous radiance.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0609/6096/4855/files/1_1_e8d020ed-4722-4b28-845c-e6343a6fb64e.jpg?v=1789553252&width=600",
+    "product_url": "https://foxtale.in/products/super-glow-moisturizer"
   },
   {
     "name": "Cover Up Sunscreen SPF 50",
@@ -585,7 +624,7 @@
     "concerns": ["Sun Protection", "Dullness", "Barrier Repair"],
     "skin_types": ["All", "Combination"],
     "key_benefits": "Dewy finish sunscreen infused with Vitamin B5 to shield skin and prevent tanning.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": ""
   },
   {
     "name": "Korean Snail Mucin Serum",
@@ -597,7 +636,7 @@
     "concerns": ["Hydration", "Barrier Repair", "Dullness"],
     "skin_types": ["Dry", "Sensitive", "All"],
     "key_benefits": "Deeply hydrating Korean snail mucin formula for glass-skin texture.",
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+    "image": ""
   },
   {
     "name": "1% Salicylic Acid Gel Face Wash",
@@ -609,7 +648,8 @@
     "concerns": ["Acne & Blemishes", "Oil Control", "Cleansing"],
     "skin_types": ["Oily", "Acne-Prone"],
     "key_benefits": "Dermatologist-designed gel cleanser to eliminate active acne and excess sebum.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0888/8057/8807/files/1st-image_1.jpg?v=1758286598&width=600",
+    "product_url": "https://thedermaco.com/products/1-salicylic-acid-gel-face-wash-the-dermaco-30ml"
   },
   {
     "name": "1% Hyaluronic Sunscreen Aqua Gel",
@@ -621,7 +661,8 @@
     "concerns": ["Sun Protection", "Hydration", "Blue Light Protection"],
     "skin_types": ["All", "Sensitive", "Oily"],
     "key_benefits": "Non-sticky aqua gel sunscreen providing broad spectrum and blue light defense.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0888/8057/8807/files/1_PDP_2cce8939-1296-471f-8b74-f4fbfa814378.jpg?v=1791452607&width=600",
+    "product_url": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel"
   },
   {
     "name": "Radiance+ Dewy Sunscreen SPF 50",
@@ -633,7 +674,8 @@
     "concerns": ["Sun Protection", "Dullness", "Hydration"],
     "skin_types": ["All", "Combination"],
     "key_benefits": "Lightweight dewy finish sunscreen powered by Watermelon & Niacinamide.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0670/3287/5233/files/Radiance_SS_VIS_50g.jpg?v=1786347826&width=600",
+    "product_url": "https://aqualogica.in/products/radiance-dewy-sunscreen-50g-1"
   },
   {
     "name": "Kesar & Kojic Acid Oil-Free Sunscreen",
@@ -645,7 +687,8 @@
     "concerns": ["Sun Protection", "Hyperpigmentation", "Dark Spots"],
     "skin_types": ["All", "Oily", "Combination"],
     "key_benefits": "Indian skin-formulated sunscreen that prevents pigmentation while protecting from UV rays.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0490/6011/8686/files/1FOP.jpg?v=1783921942&width=600",
+    "product_url": "https://www.drsheths.com/products/kesar-kojic-acid-oil-free-sunscreen-50g"
   },
   {
     "name": "Phyto-Ceramide Deep Nourishing Cream",
@@ -657,7 +700,7 @@
     "concerns": ["Barrier Repair", "Dryness", "Sensitive Skin"],
     "skin_types": ["Dry", "Sensitive"],
     "key_benefits": "Plant-derived ceramide cream engineered to lock in 48-hour deep hydration.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": ""
   },
   {
     "name": "Sundrink Hybrid Sunscreen SPF 50",
@@ -669,7 +712,8 @@
     "concerns": ["Sun Protection", "Barrier Repair", "Sensitive Skin"],
     "skin_types": ["Sensitive", "Combination", "All"],
     "key_benefits": "Clean hybrid sunscreen formula enriched with barrier-strengthening ceramides.",
-    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0081/1155/4613/files/Sun_Drink_78f78db8-6eac-4b15-b872-49911189d405.webp?v=1785484812&width=600",
+    "product_url": "https://consciouschemist.com/products/sundrink-oil-free-sunscreen"
   },
   {
     "name": "Ultra Matte Dry Touch Sunscreen Gel SPF 50",
@@ -681,7 +725,8 @@
     "concerns": ["Sun Protection", "Oil Control", "Matte Finish"],
     "skin_types": ["Oily", "Acne-Prone", "Combination"],
     "key_benefits": "Dermatologically-tested water resistant matte gel SPF popular among oily skin users.",
-    "image": "https://images.unsplash.com/photo-1526947425960-945c6e72859b?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0306/6262/3364/files/Ultra_matte_6278aa7e-da43-4cf5-8456-daf2aaa6b6e5.webp?v=1788196293&width=600",
+    "product_url": "https://www.reequil.com/products/ultra-matte-dry-touch-sunscreen-gel-spf-50-pa"
   },
   {
     "name": "Ceramide & Hyaluronic Acid Moisturizer",
@@ -693,7 +738,8 @@
     "concerns": ["Barrier Repair", "Dryness", "Sensitive Skin"],
     "skin_types": ["Dry", "Sensitive", "Normal"],
     "key_benefits": "Rich barrier cream formulated to relieve itching and dry patches.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0306/6262/3364/files/ceramide_100g.jpg?v=1794829691&width=600",
+    "product_url": "https://www.reequil.com/products/ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin"
   },
   {
     "name": "10% Azelaic Acid Face Serum",
@@ -705,7 +751,7 @@
     "concerns": ["Redness", "Acne & Blemishes", "Hyperpigmentation"],
     "skin_types": ["Acne-Prone", "Sensitive", "Combination"],
     "key_benefits": "Targeted Azelaic acid serum that calms rosacea redness and fades acne scars.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": ""
   },
   {
     "name": "Centella Green Tea Serum",
@@ -717,7 +763,7 @@
     "concerns": ["Redness", "Barrier Repair", "Sensitive Skin"],
     "skin_types": ["Sensitive", "Acne-Prone", "Combination"],
     "key_benefits": "Fragrance-free soothing serum designed for compromised and reactive skin.",
-    "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600"
+    "image": ""
   },
   {
     "name": "Kind to Skin Refreshing Facial Wash",
@@ -729,7 +775,8 @@
     "concerns": ["Cleansing", "Sensitive Skin", "Barrier Repair"],
     "skin_types": ["Sensitive", "All"],
     "key_benefits": "100% soap-free facial wash with zero artificial perfume, color, or harsh chemicals.",
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0560/7017/6931/files/27714_S1-8901030944901.jpg?v=1696912217&width=600",
+    "product_url": "https://www.simpleskincare.in/products/simple-kind-to-skin-refreshing-facial-wash-100-ml"
   },
   {
     "name": "Kind to Skin Hydrating Light Moisturiser",
@@ -741,6 +788,7 @@
     "concerns": ["Hydration", "Barrier Repair", "Sensitive Skin"],
     "skin_types": ["Sensitive", "All", "Combination"],
     "key_benefits": "Lightweight 12-hour moisturizer providing gentle hydration for sensitive skin.",
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600"
+    "image": "https://cdn.shopify.com/s/files/1/0560/7017/6931/files/27274_H1.jpg?v=1789448668&width=600",
+    "product_url": "https://www.simpleskincare.in/products/hydrating-light-moisturiser-with-borage-seed-oil-pro-vit-b5-vit-e-125-ml"
   }
 ]

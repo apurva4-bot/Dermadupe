@@ -12,7 +12,7 @@ from typing import Optional, List, Dict, Any
 
 from clustering import engine
 
-app = FastAPI(title="Dermadupe Data Mining Service", version="1.1.0")
+app = FastAPI(title="Dermadupe Data Mining Service", version="1.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,8 +24,11 @@ app.add_middleware(
 
 class DupeSearchResponse(BaseModel):
     query: str
+    match_type: Optional[str] = None
+    label: Optional[str] = None
     matched_product: Optional[Dict[str, Any]]
     results: List[Dict[str, Any]]
+    groups: List[Dict[str, Any]] = []
     did_you_mean: Optional[str] = None
     fallback_used: Optional[str] = None
     message: Optional[str] = None
@@ -51,11 +54,32 @@ def cluster_suggest(q: str = Query(..., min_length=1, description="Query string 
 @app.get("/cluster/search", response_model=DupeSearchResponse)
 def cluster_search(q: str = Query(..., min_length=1, description="Product, brand, concern, or ingredient name")):
     """
-    Core mining endpoint. Multi-attribute search returning matched product, ranked dupes with explanations,
-    and 'did_you_mean' correction if query contained typos.
+    A product search returns `matched_product` with its dupes in `results`. A brand search returns
+    `groups`, each of the brand's products with its dupes. Concern, ingredient, category and
+    skin-type searches list every fitting product in `results`.
     """
     try:
         result = engine.find_dupes(q)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Clustering error: {exc}")
     return result
+
+
+@app.get("/products")
+def list_products():
+    """Every product in the catalogue."""
+    return {"products": [engine.public(p) for p in engine.products]}
+
+
+@app.get("/products/{slug}")
+def product_detail(slug: str):
+    """One product with its dupes."""
+    product = engine.get_product(slug)
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found.")
+    dupes = engine.dupes_for(product)
+    return {
+        "product": engine.public(product),
+        "dupes": dupes,
+        "message": None if dupes else engine.no_dupe_message(product),
+    }

@@ -14,6 +14,7 @@ const ProductSchema = new Schema(
         "Essences",
         "Exfoliants",
         "Foundation",
+        "Hair Care",
         "Lip",
         "Massage Tools",
         "Moisturizers",
@@ -33,6 +34,7 @@ const ProductSchema = new Schema(
     skin_types: { type: [String], default: [] },
     key_benefits: { type: String, default: "" },
     image: { type: String },
+    product_url: { type: String },
   },
   { timestamps: true }
 );
