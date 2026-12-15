@@ -5,7 +5,7 @@ import { usePageTitle } from "../hooks.js";
 const STEPS = [
   ["You search", "Type a product, brand, ingredient or skin concern. You can combine them, like \"sunscreen for oily skin under 500\". Small spelling mistakes are fine."],
   ["We compare ingredients", "Each ingredient list is scored against the others. Distinctive ingredients count for more than common ones like glycerin."],
-  ["We filter", "A dupe has to be the same type of product, cheaper, and at least a 30% ingredient match."],
+  ["We filter", "A dupe has to be the same type of product, for the same concern, cheaper, and at least a 30% ingredient match."],
   ["You see the closest dupes", "Indian brands come first. If only a few are close enough, we add cheaper Indian alternatives with a different formula, labelled separately."],
 ];
 

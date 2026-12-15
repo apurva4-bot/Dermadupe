@@ -10,6 +10,7 @@ import HowItWorks from "./pages/HowItWorks.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Product from "./pages/Product.jsx";
 import Products from "./pages/Products.jsx";
+import ProductType from "./pages/ProductType.jsx";
 import Search from "./pages/Search.jsx";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="search" element={<Search />} />
           <Route path="products" element={<Products />} />
           <Route path="products/:slug" element={<Product />} />
+          <Route path="types/:slug" element={<ProductType />} />
           <Route path="brands" element={<Brands />} />
           <Route path="concerns" element={<Concerns />} />
           <Route path="how-it-works" element={<HowItWorks />} />

@@ -63,12 +63,12 @@ export default function SearchBar({ initialQuery = "", large = false }) {
             setQuery(e.target.value);
             setOpen(true);
           }}
-          placeholder="Brand, product or concern"
-          className={`min-w-0 flex-1 rounded-full border-2 border-amber-900 bg-white px-5 placeholder:text-stone-500 ${large ? "py-3" : "py-2"}`}
+          placeholder="Product name"
+          className={`min-w-0 flex-1 rounded-full border-2 border-amber-900 bg-white px-4 placeholder:text-stone-500 ${large ? "py-3" : "py-2"}`}
         />
         <button
           type="submit"
-          className={`shrink-0 rounded-full bg-amber-900 px-5 font-medium text-stone-50 transition-colors hover:bg-stone-900 ${large ? "py-3 sm:px-6" : "py-2"}`}
+          className={`shrink-0 rounded-full bg-amber-900 px-4 font-medium text-stone-50 transition-colors hover:bg-stone-900 ${large ? "py-3 sm:px-6" : "py-2"}`}
         >
           Find dupe
         </button>

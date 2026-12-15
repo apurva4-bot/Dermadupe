@@ -1,17 +1,38 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import PRODUCT_TYPES from "../productTypes.js";
 
 const NAV = [
   ["/", "Home"],
-  ["/products", "Products"],
+  ["/products", "All products"],
   ["/brands", "Brands"],
-  ["/concerns", "Skin concerns"],
+  ["/concerns", "Skin & hair concerns"],
   ["/how-it-works", "How it works"],
   ["/about", "About"],
   ["/contact", "Contact"],
 ];
 
-const NAV_LINK = "block rounded-xl px-4 py-3 text-base transition-colors";
+const TYPE_NAV = PRODUCT_TYPES.map(({ slug, title }) => [`/types/${slug}`, title]);
+
+function NavLinks({ links, onClick }) {
+  return links.map(([to, label]) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={to === "/"}
+      onClick={onClick}
+      className={({ isActive }) =>
+        `block rounded-xl px-4 py-2.5 text-base transition-colors ${
+          isActive
+            ? "bg-amber-900 font-semibold text-stone-50"
+            : "text-stone-700 hover:bg-amber-50 hover:text-amber-900"
+        }`
+      }
+    >
+      {label}
+    </NavLink>
+  ));
+}
 
 /** Slides in from the left. A native dialog handles Escape and keeps keyboard focus inside. */
 function SideMenu({ open, onClose }) {
@@ -48,19 +69,11 @@ function SideMenu({ open, onClose }) {
           </button>
         </div>
         <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto p-3">
-          {NAV.map(([to, label]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `${NAV_LINK} ${isActive ? "bg-amber-900 font-semibold text-stone-50" : "text-stone-700 hover:bg-amber-50 hover:text-amber-900"}`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+          <NavLinks links={NAV} onClick={onClose} />
+          <h2 className="border-t border-amber-900/15 px-4 pb-1 pt-5 font-display text-xl font-semibold">
+            Product types
+          </h2>
+          <NavLinks links={TYPE_NAV} onClick={onClose} />
         </nav>
       </div>
     </dialog>
@@ -96,6 +109,16 @@ export default function Layout() {
           </button>
           <Link to="/" className="font-display text-2xl font-bold tracking-wide">
             Derma<span className="italic text-amber-900">dupe</span>
+          </Link>
+          <Link
+            to="/search"
+            aria-label="Search"
+            className="ml-auto rounded-full p-2 text-amber-900 hover:bg-amber-50"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M16 16l5 5" />
+            </svg>
           </Link>
         </div>
       </header>

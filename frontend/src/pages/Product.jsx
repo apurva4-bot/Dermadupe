@@ -6,6 +6,7 @@ import ProductImage from "../components/ProductImage.jsx";
 import WhereToBuy from "../components/WhereToBuy.jsx";
 import { usePageTitle } from "../hooks.js";
 import { findProduct } from "../products.js";
+import { typeOf } from "../productTypes.js";
 import NotFound from "./NotFound.jsx";
 
 function Detail({ label, children }) {
@@ -19,6 +20,8 @@ function Detail({ label, children }) {
 
 function ProductDetails({ product, dupes, alternatives }) {
   usePageTitle(`${product.brand} ${product.name}`);
+  const type = typeOf(product);
+  const isForHair = type.slug === "hair-care";
   return (
     <>
       <div className="grid gap-8 md:grid-cols-2">
@@ -46,7 +49,11 @@ function ProductDetails({ product, dupes, alternatives }) {
           </p>
           {product.key_benefits && <p className="mt-3 text-stone-600">{product.key_benefits}</p>}
           <dl className="mt-6">
-            <Detail label="Type">{product.category}</Detail>
+            <Detail label="Type">
+              <Link to={`/types/${type.slug}`} className="text-amber-900 hover:underline">
+                {type.title}
+              </Link>
+            </Detail>
             <Detail label="Good for">
               {product.concerns.map((concern, i) => (
                 <React.Fragment key={concern}>
@@ -60,9 +67,12 @@ function ProductDetails({ product, dupes, alternatives }) {
                 </React.Fragment>
               ))}
             </Detail>
-            <Detail label="Skin types">{product.skin_types.join(", ")}</Detail>
+            {!isForHair && <Detail label="Skin types">{product.skin_types.join(", ")}</Detail>}
             <Detail label="Ingredients we compared">{product.ingredients}</Detail>
           </dl>
+          {type.note && (
+            <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-stone-700">{type.note}</p>
+          )}
           <WhereToBuy product={product} />
         </div>
       </div>
