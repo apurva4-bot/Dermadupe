@@ -38,6 +38,9 @@ families and does not limit results.
 Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
 `frontend/vercel.json` makes direct links to these pages work on Vercel.
 
+The home page photo is from [Pexels](https://www.pexels.com/photo/models-wearing-beige-clothes-13018960/)
+(free licence) and is stored in `frontend/public/images`.
+
 Product photos load from each brand's own website (`image`), next to a link to the source
 page (`product_url`). Every product needs both;
 the tests fail without them.

@@ -19,9 +19,11 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden rounded-3xl border border-amber-900/15">
         <img
-          src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=80"
-          alt=""
-          className="h-[280px] w-full object-cover sm:h-[360px]"
+          src="/images/hero-1800.webp"
+          srcSet="/images/hero-900.webp 900w, /images/hero-1800.webp 1800w"
+          sizes="(min-width: 1280px) 1216px, (min-width: 768px) 100vw, 720px"
+          alt="Indian models with a range of skin tones standing side by side in rose and bronze outfits"
+          className="h-[380px] w-full object-cover object-top sm:h-[480px]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-stone-900/85 via-stone-900/30 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 text-stone-50 sm:p-10">
