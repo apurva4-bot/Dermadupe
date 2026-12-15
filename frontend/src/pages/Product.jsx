@@ -1,12 +1,11 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import { getProduct } from "../api.js";
 import Matches from "../components/Matches.jsx";
 import { formatPrice } from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
-import { ErrorMessage, Loading } from "../components/Status.jsx";
 import WhereToBuy from "../components/WhereToBuy.jsx";
-import { useLoad, usePageTitle } from "../hooks.js";
+import { usePageTitle } from "../hooks.js";
+import { findProduct } from "../products.js";
 import NotFound from "./NotFound.jsx";
 
 function Detail({ label, children }) {
@@ -78,10 +77,6 @@ function ProductDetails({ product, dupes, alternatives }) {
 
 export default function Product() {
   const { slug } = useParams();
-  const { loading, data, error } = useLoad(() => getProduct(slug), slug);
-
-  if (loading) return <Loading label="Loading product…" />;
-  if (error?.response?.status === 404) return <NotFound />;
-  if (error) return <ErrorMessage />;
-  return <ProductDetails {...data} />;
+  const found = findProduct(slug);
+  return found ? <ProductDetails {...found} /> : <NotFound />;
 }

@@ -51,11 +51,25 @@ python data/refresh_prices.py   # needs Python 3.9+, no packages
 ```
 
 This rewrites `price_inr`, `in_stock` and `checked_on` in `data/mock_products.json`. Review the
-changes, commit them, and run `npm run seed` if you use MongoDB. International prices are
+changes, then update the website's copy (below), commit, and run `npm run seed` if you use
+MongoDB. International prices are
 approximate and are not updated.
 
 Links to Nykaa, Amazon, Flipkart, Myntra, Purplle and Tira (`frontend/src/whereToBuy.js`) open a
 search on each site. They don't confirm stock; live stock needs each platform's partner API.
+
+## The website's copy of the products
+
+Every page except search reads `frontend/src/catalogue.json`, so it opens without waiting for the
+Python service, which sleeps when idle on Render's free plan. After changing the product data or
+the matching rules, rebuild it:
+
+```bash
+cd python-service
+python export_catalogue.py
+```
+
+The tests fail if it is out of date.
 
 ## Tests
 

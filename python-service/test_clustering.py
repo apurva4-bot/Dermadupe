@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from clustering import CATEGORY_GROUP, MIN_SIMILARITY, TOP_N_RESULTS, engine
+from export_catalogue import OUTPUT, render
 from main import app
 
 client = TestClient(app)
@@ -193,6 +194,10 @@ def test_every_product_has_a_photo_and_official_page():
 def test_stock_is_always_dated():
     for p in engine.products:
         assert ("in_stock" in p) == ("checked_on" in p), p["name"]
+
+
+def test_website_catalogue_is_up_to_date():
+    assert OUTPUT.read_text(encoding="utf-8") == render(), "run: python export_catalogue.py"
 
 
 # ---- API -----------------------------------------------------------------
