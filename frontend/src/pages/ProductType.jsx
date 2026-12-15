@@ -45,6 +45,7 @@ function Banner({ type, count }) {
         </h1>
         <p className="mt-3 max-w-md text-stone-700">{type.text}</p>
         <p className="mt-4 text-sm font-medium text-amber-900">{count} products</p>
+        {type.credit && <p className="mt-2 text-xs text-stone-700">Illustration by {type.credit}</p>}
       </div>
     </header>
   );

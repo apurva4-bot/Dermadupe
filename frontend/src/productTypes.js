@@ -17,8 +17,9 @@ const PRODUCT_TYPES = [
     text: "Balms, oils, masks and glossy tints.",
     categories: ["Lip"],
     image: "/images/lips.webp",
-    background: "#ebd6b9",
-    position: "50% 45%",
+    background: "#e3c3a3",
+    position: "50% 66%", // keeps the artist's signature in view
+    credit: "pinkpeach",
   },
   {
     slug: "serums",
