@@ -20,8 +20,8 @@ dermadupe/
 dupes → back to React.
 
 A dupe is the same product type, cheaper, and at least a 30% ingredient match (TF-IDF
-cosine similarity). Indian products come first. If no dupe is Indian, cheaper Indian products
-for the same concerns are listed separately as alternatives. K-means groups products into ingredient
+cosine similarity). Indian products come first. If there are few Indian dupes, cheaper Indian
+products for the same concerns are listed separately as alternatives. K-means groups products into ingredient
 families and does not limit results.
 
 ## Pages
@@ -39,7 +39,8 @@ Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
 `frontend/vercel.json` makes direct links to these pages work on Vercel.
 
 Product photos load from each brand's own website (`image`), next to a link to the source
-page (`product_url`). Leave `image` empty if there is no confirmed photo.
+page (`product_url`). Every product needs both;
+the tests fail without them.
 
 ## Prices, stock and where to buy
 

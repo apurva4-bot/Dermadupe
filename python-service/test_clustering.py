@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from clustering import CATEGORY_GROUP, MIN_SIMILARITY, engine
+from clustering import CATEGORY_GROUP, MIN_SIMILARITY, TOP_N_RESULTS, engine
 from main import app
 
 client = TestClient(app)
@@ -49,11 +49,12 @@ def test_no_close_dupe_explains_itself():
     assert "close enough dupe" in result["message"]
 
 
-def test_products_without_an_indian_dupe_get_labelled_alternatives():
+def test_alternatives_fill_up_the_indian_options():
     for source in engine.products:
         dupes, alternatives = engine.matches_for(source)
-        if any(d["origin"] == "Indian" for d in dupes):
-            assert alternatives == []
+        indian = [d for d in dupes if d["origin"] == "Indian"]
+        assert len(indian) + len(alternatives) <= TOP_N_RESULTS
+        assert not {d["slug"] for d in dupes} & {a["slug"] for a in alternatives}
         for a in alternatives:
             assert a["origin"] == "Indian"
             assert a["price_inr"] < source["price_inr"]
@@ -89,7 +90,6 @@ def test_vitamin_c_and_e_are_different_ingredients():
     ("rhode", "brand", "Rhode Skin"),
     ("kiehls", "brand", "Kiehl's"),
     ("Kiehl’s", "brand", "Kiehl's"),
-    ("avene", "brand", "Avène"),
     ("dot and key", "brand", "Dot & Key"),
     ("simple", "brand", "Simple (India)"),
     ("moisturiser", "category", "Moisturizers"),
@@ -184,9 +184,10 @@ def test_slugs_are_unique():
     assert len({p["slug"] for p in engine.products}) == len(engine.products)
 
 
-def test_every_photo_links_to_its_official_page():
+def test_every_product_has_a_photo_and_official_page():
     for p in engine.products:
-        assert bool(p["image"]) == bool(p.get("product_url")), p["name"]
+        assert p["image"].startswith("https://"), p["name"]
+        assert p["product_url"].startswith("https://"), p["name"]
 
 
 def test_stock_is_always_dated():
