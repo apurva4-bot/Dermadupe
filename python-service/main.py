@@ -12,7 +12,7 @@ from typing import Optional, List, Dict, Any
 
 from clustering import engine
 
-app = FastAPI(title="Dermadupe Data Mining Service", version="1.2.0")
+app = FastAPI(title="Dermadupe Data Mining Service", version="1.3.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,6 +28,7 @@ class DupeSearchResponse(BaseModel):
     label: Optional[str] = None
     matched_product: Optional[Dict[str, Any]]
     results: List[Dict[str, Any]]
+    alternatives: List[Dict[str, Any]] = []
     groups: List[Dict[str, Any]] = []
     did_you_mean: Optional[str] = None
     fallback_used: Optional[str] = None
@@ -54,7 +55,8 @@ def cluster_suggest(q: str = Query(..., min_length=1, description="Query string 
 @app.get("/cluster/search", response_model=DupeSearchResponse)
 def cluster_search(q: str = Query(..., min_length=1, description="Product, brand, concern, or ingredient name")):
     """
-    A product search returns `matched_product` with its dupes in `results`. A brand search returns
+    A product search returns `matched_product` with its dupes in `results`, and cheaper products for
+    the same concerns in `alternatives` if none of the dupes are Indian. A brand search returns
     `groups`, each of the brand's products with its dupes. Concern, ingredient, category and
     skin-type searches list every fitting product in `results`.
     """
@@ -77,9 +79,10 @@ def product_detail(slug: str):
     product = engine.get_product(slug)
     if product is None:
         raise HTTPException(status_code=404, detail="Product not found.")
-    dupes = engine.dupes_for(product)
+    dupes, alternatives = engine.matches_for(product)
     return {
         "product": engine.public(product),
         "dupes": dupes,
+        "alternatives": alternatives,
         "message": None if dupes else engine.no_dupe_message(product),
     }

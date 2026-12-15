@@ -1,13 +1,13 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProduct } from "../api.js";
-import { formatPrice, ProductGrid } from "../components/ProductCard.jsx";
+import Matches from "../components/Matches.jsx";
+import { formatPrice } from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
-import { ErrorMessage, Loading, Notice } from "../components/Status.jsx";
+import { ErrorMessage, Loading } from "../components/Status.jsx";
+import WhereToBuy from "../components/WhereToBuy.jsx";
 import { useLoad, usePageTitle } from "../hooks.js";
 import NotFound from "./NotFound.jsx";
-
-const hostname = (url) => new URL(url).hostname.replace(/^www\./, "");
 
 function Detail({ label, children }) {
   return (
@@ -18,7 +18,7 @@ function Detail({ label, children }) {
   );
 }
 
-function ProductDetails({ product, dupes, message }) {
+function ProductDetails({ product, dupes, alternatives }) {
   usePageTitle(`${product.brand} ${product.name}`);
   return (
     <>
@@ -38,7 +38,13 @@ function ProductDetails({ product, dupes, message }) {
           <h1 className="mt-1 font-display text-3xl font-semibold leading-tight sm:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-3 text-2xl font-semibold">{formatPrice(product.price_inr)}</p>
+          <p className="mt-3 text-2xl font-semibold">
+            {formatPrice(product.price_inr)}
+            <span className="text-base font-normal text-stone-500">
+              {product.size && ` / ${product.size}`}
+              {!product.checked_on && " (approximate)"}
+            </span>
+          </p>
           {product.key_benefits && <p className="mt-3 text-stone-600">{product.key_benefits}</p>}
           <dl className="mt-6">
             <Detail label="Type">{product.category}</Detail>
@@ -58,22 +64,13 @@ function ProductDetails({ product, dupes, message }) {
             <Detail label="Skin types">{product.skin_types.join(", ")}</Detail>
             <Detail label="Ingredients we compared">{product.ingredients}</Detail>
           </dl>
-          {product.product_url && (
-            <a
-              href={product.product_url}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block rounded-full border-2 border-amber-900 px-5 py-2 text-sm font-medium text-amber-900 hover:bg-amber-900 hover:text-stone-50"
-            >
-              View on {hostname(product.product_url)}
-            </a>
-          )}
+          <WhereToBuy product={product} />
         </div>
       </div>
 
       <section className="mt-14">
-        <h2 className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Cheaper dupes</h2>
-        {dupes.length > 0 ? <ProductGrid products={dupes} /> : <Notice>{message}</Notice>}
+        <h2 className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Cheaper options</h2>
+        <Matches dupes={dupes} alternatives={alternatives} />
       </section>
     </>
   );

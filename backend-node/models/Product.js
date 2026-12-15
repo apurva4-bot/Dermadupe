@@ -18,6 +18,7 @@ const ProductSchema = new Schema(
         "Lip",
         "Massage Tools",
         "Moisturizers",
+        "Peels",
         "Serums",
         "Sunscreens",
         "Toners",
@@ -35,6 +36,10 @@ const ProductSchema = new Schema(
     key_benefits: { type: String, default: "" },
     image: { type: String },
     product_url: { type: String },
+    size: { type: String },
+    // Stock on the brand's own store when data/refresh_prices.py last ran
+    in_stock: { type: Boolean },
+    checked_on: { type: String },
   },
   { timestamps: true }
 );

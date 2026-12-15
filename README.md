@@ -20,7 +20,8 @@ dermadupe/
 dupes → back to React.
 
 A dupe is the same product type, cheaper, and at least a 30% ingredient match (TF-IDF
-cosine similarity). Indian products come first. K-means groups products into ingredient
+cosine similarity). Indian products come first. If no dupe is Indian, cheaper Indian products
+for the same concerns are listed separately as alternatives. K-means groups products into ingredient
 families and does not limit results.
 
 ## Pages
@@ -39,6 +40,21 @@ Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
 
 Product photos load from each brand's own website (`image`), next to a link to the source
 page (`product_url`). Leave `image` empty if there is no confirmed photo.
+
+## Prices, stock and where to buy
+
+Prices and stock for Indian products come from each brand's own store. Update them with:
+
+```bash
+python data/refresh_prices.py   # needs Python 3.9+, no packages
+```
+
+This rewrites `price_inr`, `in_stock` and `checked_on` in `data/mock_products.json`. Review the
+changes, commit them, and run `npm run seed` if you use MongoDB. International prices are
+approximate and are not updated.
+
+Links to Nykaa, Amazon, Flipkart, Myntra, Purplle and Tira (`frontend/src/whereToBuy.js`) open a
+search on each site. They don't confirm stock; live stock needs each platform's partner API.
 
 ## Tests
 
