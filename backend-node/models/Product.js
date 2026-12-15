@@ -10,7 +10,9 @@ const ProductSchema = new Schema(
       type: String,
       required: true,
       enum: [
+        "Clay Masks",
         "Cleansers",
+        "Conditioner",
         "Essences",
         "Exfoliants",
         "Foundation",
@@ -20,6 +22,8 @@ const ProductSchema = new Schema(
         "Moisturizers",
         "Peels",
         "Serums",
+        "Shampoo",
+        "Sheet Masks",
         "Sunscreens",
         "Toners",
       ],

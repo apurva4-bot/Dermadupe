@@ -38,8 +38,11 @@ families and does not limit results.
 Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
 `frontend/vercel.json` makes direct links to these pages work on Vercel.
 
-The home page photo is from [Pexels](https://www.pexels.com/photo/models-wearing-beige-clothes-13018960/)
-(free licence) and is stored in `frontend/public/images`.
+The product-type pages (`/types/lips`, `/types/foundation`...) are listed in
+`frontend/src/productTypes.js`, with their text, picture and product categories. The pictures are in
+`frontend/public/images`. `lips.webp` is from [Pexels](https://www.pexels.com/photo/close-up-of-woman-applying-lip-gloss-32272839/)
+(free licence) and `foundation.svg` was drawn for this site. Check that you have permission to use the
+other illustrations before making the site public.
 
 Product photos load from each brand's own website (`image`), next to a link to the source
 page (`product_url`). Every product needs both;

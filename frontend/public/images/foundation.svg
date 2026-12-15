@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="800" fill="#f1e2d2"/>
+  <defs>
+    <path id="swipe" d="M0 0C60 -46 130 -60 190 -38S310 30 372 8"/>
+    <path id="shine" d="M6 -20C64 -64 130 -78 190 -58S300 2 350 -12"/>
+  </defs>
+  <g transform="translate(152 154) scale(.62) translate(212 176) rotate(-8)">
+    <g><use href="#swipe" y="9" stroke="#8a5a3c" stroke-opacity=".18" stroke-width="86"/><use href="#swipe" stroke="#f0cfb0" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".45" stroke-width="7"/></g>
+    <g transform="translate(10 98)"><use href="#swipe" y="9" stroke="#6b4026" stroke-opacity=".2" stroke-width="86"/><use href="#swipe" stroke="#dfb08a" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".38" stroke-width="7"/></g>
+    <g transform="translate(-6 196)"><use href="#swipe" y="9" stroke="#5a331c" stroke-opacity=".22" stroke-width="86"/><use href="#swipe" stroke="#c68b5f" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".32" stroke-width="7"/></g>
+    <g transform="translate(12 294)"><use href="#swipe" y="9" stroke="#4a2816" stroke-opacity=".24" stroke-width="86"/><use href="#swipe" stroke="#a5683f" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".27" stroke-width="7"/></g>
+    <g transform="translate(0 392)"><use href="#swipe" y="9" stroke="#321a0e" stroke-opacity=".26" stroke-width="86"/><use href="#swipe" stroke="#7c4729" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".22" stroke-width="7"/></g>
+    <g transform="translate(14 490)"><use href="#swipe" y="9" stroke="#1e0f08" stroke-opacity=".28" stroke-width="86"/><use href="#swipe" stroke="#532c19" stroke-width="84"/><use href="#shine" stroke="#fff" stroke-opacity=".18" stroke-width="7"/></g>
+  </g>
+</svg>

@@ -8,8 +8,9 @@ type, skin type, concern, ingredient, or any mix of them such as "sunscreen for
 oily skin under 500"). Typos are corrected word by word; if any word can't be
 recognised the search returns nothing rather than guessing.
 
-Dupes: a product's dupes are the same product type, cheaper, and at least
-MIN_SIMILARITY alike by cosine similarity of their TF-IDF ingredient vectors.
+Dupes: a product's dupes are the same product type, cheaper, for at least one of
+the same concerns, and at least MIN_SIMILARITY alike by cosine similarity of
+their TF-IDF ingredient vectors.
 Indian products come first; International ones appear only if no Indian
 product qualifies. If there are few Indian dupes, "alternatives" adds cheaper
 Indian products of the same type that treat the same concerns, labelled
@@ -38,6 +39,7 @@ MIN_SIMILARITY = 0.30
 # Dupes scoring under half the best one only share filler next to a real match.
 RELATIVE_CUTOFF = 0.5
 TYPO_CUTOFF = 0.75
+SHORT_WORD_CUTOFF = 0.8  # up to 6 letters; otherwise "chanel" becomes "changer"
 
 # Different names for the same ingredient, so they count as a match.
 INGREDIENT_SYNONYMS = [
@@ -57,13 +59,25 @@ INGREDIENT_SYNONYMS = [
     ("aloe (?:vera|barbadensis)", "aloe"),
     ("butyl methoxydibenzoylmethane", "avobenzone"),
     ("ethylhexyl methoxycinnamate", "octinoxate"),
+    # "sunflower seed oil" and "jojoba seed oil" must not match on "seed oil".
+    ("(?:seed|kernel|fruit|flower|root) (oil|butter)", r"\1"),
+    # A processing step, not an ingredient.
+    ("hydroly[sz]ed", ""),
 ]
 # Multi-word ingredients kept as one term. Without this, "vitamin c" and
 # "vitamin e" both reduce to "vitamin".
 INGREDIENT_PHRASES = [
     "snail mucin", "vitamin c", "vitamin e", "green tea", "zinc oxide",
     "titanium dioxide", "zinc pca", "alpha arbutin", "witch hazel", "amino acids",
-    "caprylic capric triglyceride", "caprylic capric glycerides",
+    "caprylic capric triglyceride", "caprylic capric glycerides", "butylene glycol",
+    "wheat protein", "rice protein",
+    # Shampoo and conditioner bases. As single words ("sodium", "lauroyl") they would
+    # make every shampoo look alike.
+    "cocamidopropyl betaine", "decyl glucoside", "cocamide mea", "olefin sulfonate",
+    "sodium cocoyl isethionate", "sodium lauroyl methyl isethionate", "sodium lauroyl sarcosinate",
+    "sodium methyl cocoyl taurate", "sodium lauryl sulfoacetate", "sodium lauroyl glutamate",
+    "piroctone olamine", "behentrimonium chloride", "cetearyl alcohol",
+    "brassicamidopropyl dimethylamine",
 ]
 FILLER_INGREDIENTS = ["water", "extract", "complex", "and", "of"]
 
@@ -74,7 +88,8 @@ KEY_ACTIVES = [
     "alpha arbutin", "ceramide", "peptide", "cica", "madecassoside", "heartleaf", "green tea",
     "squalane", "shea butter", "panthenol", "allantoin", "vitamin e", "zinc pca",
     "zinc oxide", "titanium dioxide", "avobenzone", "homosalate", "octisalate",
-    "octocrylene", "octinoxate",
+    "octocrylene", "octinoxate", "kaolin", "bentonite", "maleic acid", "piroctone olamine",
+    "rosemary", "caffeine", "keratin", "rice water", "jojoba oil", "coconut oil",
 ]
 SUGGESTED_INGREDIENTS = [
     "Niacinamide", "Snail Mucin", "Salicylic Acid", "Ceramide", "Vitamin C", "Cica",
@@ -91,7 +106,12 @@ CATEGORY_TERMS = {
     # Rinse-off peels are far stronger than leave-on exfoliants, so the two are never dupes.
     "Peels": ["peel", "face peel", "chemical peel", "peeling solution"],
     "Essences": ["essence"],
-    "Lip": ["lip", "lip care", "lip balm", "lip mask"],
+    "Lip": ["lip", "lip care", "lip balm", "lip mask", "lip oil"],
+    "Foundation": ["foundation", "skin tint", "bb cream", "tinted moisturizer", "makeup", "make up"],
+    "Clay Masks": ["clay mask", "clay", "face pack", "mud mask", "face mask"],
+    "Sheet Masks": ["sheet mask", "face mask"],
+    "Shampoo": ["shampoo"],
+    "Conditioner": ["conditioner", "hair mask"],
 }
 # Essences are used like serums, so they can be dupes of each other.
 CATEGORY_GROUP = {"Essences": "Serums"}
@@ -101,6 +121,8 @@ CONCERN_SYNONYMS = {
     "dark spot": "hyperpigmentation", "dark spots": "hyperpigmentation",
     "wrinkle": "anti aging", "wrinkles": "anti aging", "fine lines": "anti aging",
     "pores": "pore care", "open pores": "pore care", "dull skin": "dullness",
+    "hairfall": "hair fall", "frizzy hair": "frizz", "damaged hair": "damage repair",
+    "oily hair": "oily scalp",
 }
 
 # Words too common to identify a brand or product alone.
@@ -236,16 +258,18 @@ class DupeEngine:
 
         brand = self._where(lambda i: set(words) <= set(i["brand"].split()))
         if brand:
-            return "brand", brand[0]["brand"], [p for p in brand if p["brand"] == brand[0]["brand"]]
+            names = {p["brand"] for p in brand}  # "fenty" covers Fenty Skin, Beauty and Hair
+            return "brand", names.pop() if len(names) == 1 else q.title(), brand
 
         skin = q[:-5] if q.endswith(" skin") else q
         found = self._where(lambda i: skin in i["skin_types"])
         if found:
             return "skin_type", f"{skin.title()} skin", found
 
-        for category, terms in CATEGORY_TERMS.items():
-            if q in terms or singular(q) in terms:
-                return "category", category, [p for p in self.products if p["category"] == category]
+        categories = self._categories(q)
+        if categories:
+            found = [p for p in self.products if p["category"] in categories]
+            return "category", " & ".join(categories), found
 
         found = self._where(lambda i: any(has_phrase(q, c) for c in i["concerns"]))
         if found:
@@ -272,15 +296,19 @@ class DupeEngine:
             return "products", q.title(), found
         return None
 
+    @staticmethod
+    def _categories(phrase: str) -> List[str]:
+        """Product types a phrase names; "face mask" means both clay and sheet masks."""
+        return [c for c, terms in CATEGORY_TERMS.items() if phrase in terms or singular(phrase) in terms]
+
     def _facet(self, phrase: str) -> Optional[set]:
         """Ids of the products a phrase describes by type, skin type, concern or ingredient."""
-        for category, terms in CATEGORY_TERMS.items():
-            if phrase in terms or singular(phrase) in terms:
-                group = CATEGORY_GROUP.get(category, category)
-                return {
-                    p["_id"] for p in self.products
-                    if CATEGORY_GROUP.get(p["category"], p["category"]) == group
-                }
+        groups = {CATEGORY_GROUP.get(c, c) for c in self._categories(phrase)}
+        if groups:
+            return {
+                p["_id"] for p in self.products
+                if CATEGORY_GROUP.get(p["category"], p["category"]) in groups
+            }
         skin = phrase[:-5] if phrase.endswith(" skin") else phrase
         concern = CONCERN_SYNONYMS.get(phrase, phrase)
         ingredient = normalize_ingredients(phrase)
@@ -327,7 +355,8 @@ class DupeEngine:
                 continue
             # Typos rarely change the first letter; without this "olay" becomes "play".
             options = [w for w in self._vocabulary if w[0] == word[0]]
-            close = difflib.get_close_matches(word, options, n=1, cutoff=TYPO_CUTOFF)
+            cutoff = SHORT_WORD_CUTOFF if len(word) <= 6 else TYPO_CUTOFF
+            close = difflib.get_close_matches(word, options, n=1, cutoff=cutoff)
             # Short words resemble too many others to correct safely.
             if len(word) < 5 or not close:
                 return None
@@ -421,7 +450,11 @@ class DupeEngine:
 
     def dupes_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS,
                   budget: Optional[int] = None) -> List[Dict[str, Any]]:
-        scored = [(p, s) for p, s in self._cheaper_same_type(source, budget) if s >= MIN_SIMILARITY]
+        # Sharing a base isn't enough: an anti-dandruff shampoo is no dupe of a hair fall one.
+        scored = [
+            (p, s) for p, s in self._cheaper_same_type(source, budget)
+            if s >= MIN_SIMILARITY and set(p["concerns"]) & set(source["concerns"])
+        ]
         indian = [(p, s) for p, s in scored if p["origin"] == "Indian"]
         ranked = sorted(indian or scored, key=lambda x: (-x[1], x[0]["price_inr"]))
         ranked = [(p, s) for p, s in ranked if s >= ranked[0][1] * RELATIVE_CUTOFF]
@@ -451,7 +484,7 @@ class DupeEngine:
     def no_dupe_message(self, source: Dict[str, Any]) -> str:
         return (
             f"We haven't found a close enough dupe for {self._full_name(source)} yet. A dupe has to be "
-            "cheaper, the same type of product, and similar in ingredients."
+            "cheaper, the same type of product, for the same concern, and similar in ingredients."
         )
 
     def _explain(self, source: Dict[str, Any], dupe: Dict[str, Any], similarity: float) -> Dict[str, Any]:
@@ -493,7 +526,8 @@ class DupeEngine:
         if not q:
             return []
         options = (
-            [(p["brand"], "Brand") for p in self.products]
+            [(c, "Product Type") for c in CATEGORY_TERMS]
+            + [(p["brand"], "Brand") for p in self.products]
             + [(self._full_name(p), "Product") for p in self.products]
             + [(c, "Skin Concern") for p in self.products for c in p["concerns"]]
             + [(i, "Ingredient") for i in SUGGESTED_INGREDIENTS]

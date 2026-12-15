@@ -27,6 +27,7 @@ def test_every_dupe_is_same_type_cheaper_and_similar():
             assert CATEGORY_GROUP.get(dupe["category"], dupe["category"]) == group
             assert dupe["price_inr"] < source["price_inr"]
             assert dupe["similarity"] >= MIN_SIMILARITY
+            assert set(dupe["concerns"]) & set(source["concerns"])
             assert dupe["slug"] != source["slug"]
 
 
@@ -94,6 +95,11 @@ def test_vitamin_c_and_e_are_different_ingredients():
     ("dot and key", "brand", "Dot & Key"),
     ("simple", "brand", "Simple (India)"),
     ("moisturiser", "category", "Moisturizers"),
+    ("bb cream", "category", "Foundation"),
+    ("face pack", "category", "Clay Masks"),
+    ("face mask", "category", "Clay Masks & Sheet Masks"),
+    ("shampoos", "category", "Shampoo"),
+    ("fenty", "brand", "Fenty"),
     ("oily skin", "skin_type", "Oily skin"),
     ("hyperpigmentation", "concern", "Hyperpigmentation"),
     ("snail mucin", "ingredient", "Snail Mucin"),
@@ -113,7 +119,7 @@ def test_typos_are_corrected(query, corrected):
 
 
 @pytest.mark.parametrize("query", [
-    "iphone", "chanel", "dior lipstick", "la mer cream", "shampoo", "olay",
+    "iphone", "chanel", "dior lipstick", "la mer cream", "toothpaste", "olay",
     "estee lauder night repair serum", "a", "the", "skin", "   ", "!!!",
 ])
 def test_unrelated_queries_return_nothing(query):
