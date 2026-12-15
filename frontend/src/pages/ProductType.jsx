@@ -28,24 +28,21 @@ function Chip({ active, onClick, children }) {
 function Banner({ type, count }) {
   return (
     <header
-      style={{ backgroundColor: type.background || "#f3e9dd" }}
+      style={{ backgroundColor: type.background }}
       className="mb-8 overflow-hidden rounded-3xl border border-amber-900/10 sm:grid sm:min-h-[300px] sm:grid-cols-2"
     >
-      {type.image && (
-        <img
-          src={type.image}
-          alt=""
-          style={{ objectPosition: type.position, objectFit: type.fit }}
-          className="h-56 w-full object-cover sm:order-last sm:h-[360px]"
-        />
-      )}
+      <img
+        src={type.image}
+        alt=""
+        style={{ objectPosition: type.position, objectFit: type.fit }}
+        className="h-56 w-full object-cover sm:order-last sm:h-[360px]"
+      />
       <div className="flex flex-col justify-center p-6 sm:p-10">
         <h1 className="font-display text-4xl font-semibold leading-tight text-stone-900 sm:text-5xl">
           {type.title}
         </h1>
         <p className="mt-3 max-w-md text-stone-700">{type.text}</p>
         <p className="mt-4 text-sm font-medium text-amber-900">{count} products</p>
-        {type.credit && <p className="mt-2 text-xs text-stone-700">Illustration by {type.credit}</p>}
       </div>
     </header>
   );

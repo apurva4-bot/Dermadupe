@@ -30,8 +30,15 @@ def compact(text):
 
 
 def choose_variant(variants, size):
-    """The saved size if the store lists it, otherwise the store's default option."""
-    return next((v for v in variants if size and compact(v["title"]).startswith(compact(size))), variants[0])
+    """The saved size if the store lists it, otherwise the default option.
+
+    Makeup is listed by shade: if the first shade is sold out, use one in stock at the same price.
+    """
+    default = next((v for v in variants if size and compact(v["title"]).startswith(compact(size))), None)
+    if default:
+        return default
+    in_stock = (v for v in variants if v["available"] and v["price"] == variants[0]["price"])
+    return next(in_stock, variants[0])
 
 
 def dump(products):
