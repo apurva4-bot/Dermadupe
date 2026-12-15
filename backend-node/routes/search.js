@@ -4,12 +4,18 @@ import axios from "axios";
 const router = Router();
 const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || "http://localhost:8000";
 
+// Express parses repeated params (?q=a&q=b) as an array and ?q[x]=1 as an
+// object, so anything that isn't a plain string is treated as missing.
+function readQuery(req) {
+  return typeof req.query.q === "string" ? req.query.q.trim() : "";
+}
+
 /**
  * GET /api/search/suggest?q=<query>
  * Autocomplete endpoint proxying to Python service
  */
 router.get("/suggest", async (req, res) => {
-  const query = (req.query.q || "").trim();
+  const query = readQuery(req);
   if (!query) {
     return res.status(200).json({ suggestions: [] });
   }
@@ -31,7 +37,7 @@ router.get("/suggest", async (req, res) => {
  * Proxy search request to Python FastAPI engine
  */
 router.get("/", async (req, res) => {
-  const query = (req.query.q || "").trim();
+  const query = readQuery(req);
 
   if (!query) {
     return res.status(400).json({ error: "Query parameter 'q' is required." });

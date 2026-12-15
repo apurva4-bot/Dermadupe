@@ -13,8 +13,9 @@ app.use(express.json());
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/search", searchRoutes);
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Dermadupe API gateway running on http://localhost:${PORT}`);
-  });
+app.listen(PORT, () => {
+  console.log(`Dermadupe API gateway running on http://localhost:${PORT}`);
 });
+
+// Not awaited: a slow or unreachable database must not delay startup.
+connectDB();
