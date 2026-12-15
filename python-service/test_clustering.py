@@ -49,6 +49,30 @@ def test_no_close_dupe_explains_itself():
     assert "close enough dupe" in result["message"]
 
 
+def test_products_without_an_indian_dupe_get_labelled_alternatives():
+    for source in engine.products:
+        dupes, alternatives = engine.matches_for(source)
+        if any(d["origin"] == "Indian" for d in dupes):
+            assert alternatives == []
+        for a in alternatives:
+            assert a["origin"] == "Indian"
+            assert a["price_inr"] < source["price_inr"]
+            assert set(a["concerns"]) & set(source["concerns"])
+        if source["origin"] == "International":
+            assert dupes or alternatives, source["name"]
+
+
+def test_peels_are_never_dupes_of_leave_on_exfoliants():
+    source = product("Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant")
+    assert all(p["category"] == "Exfoliants" for p in sum(engine.matches_for(source), []))
+
+
+def test_ingredient_names_are_matched_across_naming_styles():
+    rhode = product("Rhode Skin Peptide Glazing Fluid")
+    minimalist = product("Minimalist Multi-Peptides 10% Face Serum")  # palmitoyl tripeptide-1
+    assert "Peptide" in engine._explain(rhode, minimalist, 0.5)["shared_actives"]
+
+
 def test_vitamin_c_and_e_are_different_ingredients():
     a = product("Plum 15% Vitamin C Glow Serum")
     b = product("Simple (India) Kind to Skin Hydrating Light Moisturiser")  # vitamin E
@@ -98,6 +122,41 @@ def test_unrelated_queries_return_nothing(query):
     assert result["message"]
 
 
+@pytest.mark.parametrize("query, category, test", [
+    ("sunscreen for oily skin under 500", "Sunscreens",
+     lambda p: "Oily" in p["skin_types"] and p["price_inr"] <= 500),
+    ("vitamin c serum under ₹1,000", "Serums", lambda p: p["price_inr"] <= 1000),
+    ("niacinamide serum", "Serums", lambda p: "niacinamide" in p["ingredients"]),
+    ("sunscren for dark spots", "Sunscreens", lambda p: "Hyperpigmentation" in p["concerns"]),
+])
+def test_mixed_queries_apply_every_part(query, category, test):
+    result = engine.find_dupes(query)
+    assert result["match_type"] == "products"
+    assert result["results"]
+    assert all(p["category"] == category and test(p) for p in result["results"])
+
+
+@pytest.mark.parametrize("query, label", [
+    ("cheap alternative to laneige lip mask", "Laneige Lip Sleeping Mask"),
+    ("rhode barrier cream dupe", "Rhode Skin Barrier Restore Cream"),
+    ("minimalist niacinamide", "Minimalist 10% Niacinamide Face Serum"),
+])
+def test_request_words_are_ignored(query, label):
+    result = engine.find_dupes(query)
+    assert (result["match_type"], result["label"]) == ("product", label)
+
+
+def test_budget_limits_every_kind_of_search():
+    product_search = engine.find_dupes("cosrx snail 92 cream under 600")
+    assert product_search["matched_product"]["name"] == "Advanced Snail 92 All in One Cream"
+    assert all(p["price_inr"] <= 600 for p in product_search["results"] + product_search["alternatives"])
+    brand_search = engine.find_dupes("minimalist under 400")
+    assert brand_search["label"] == "Minimalist under ₹400"
+    assert {p["brand"] for p in brand_search["results"]} == {"Minimalist"}
+    assert engine.find_dupes("under 300")["results"]
+    assert engine.find_dupes("under 1")["message"]
+
+
 def test_concern_lists_every_fitting_product_indian_first():
     results = engine.find_dupes("Hyperpigmentation")["results"]
     expected = [p for p in engine.products if "Hyperpigmentation" in p["concerns"]]
@@ -109,7 +168,7 @@ def test_concern_lists_every_fitting_product_indian_first():
 def test_brand_search_groups_products_with_their_dupes():
     groups = engine.find_dupes("Rhode Skin")["groups"]
     assert len(groups) == 3
-    assert groups[0]["product"]["name"] == "Barrier Restore Cream"  # the one with dupes
+    assert groups[0]["dupes"] and not groups[-1]["dupes"]  # those with dupes first
     assert all(g["product"]["brand"] == "Rhode Skin" for g in groups)
 
 
@@ -128,6 +187,11 @@ def test_slugs_are_unique():
 def test_every_photo_links_to_its_official_page():
     for p in engine.products:
         assert bool(p["image"]) == bool(p.get("product_url")), p["name"]
+
+
+def test_stock_is_always_dated():
+    for p in engine.products:
+        assert ("in_stock" in p) == ("checked_on" in p), p["name"]
 
 
 # ---- API -----------------------------------------------------------------

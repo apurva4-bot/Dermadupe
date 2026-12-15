@@ -3,10 +3,10 @@ import PageHeader from "../components/PageHeader.jsx";
 import { usePageTitle } from "../hooks.js";
 
 const STEPS = [
-  ["You search", "Type a product, brand, ingredient or skin concern. Small spelling mistakes are fine."],
+  ["You search", "Type a product, brand, ingredient or skin concern. You can combine them, like \"sunscreen for oily skin under 500\". Small spelling mistakes are fine."],
   ["We compare ingredients", "Each ingredient list is scored against the others. Distinctive ingredients count for more than common ones like glycerin."],
   ["We filter", "A dupe has to be the same type of product, cheaper, and at least a 30% ingredient match."],
-  ["You see the closest dupes", "Indian brands come first. If no Indian product is close enough, we show international ones."],
+  ["You see the closest dupes", "Indian brands come first. If none is close enough, we show international dupes and cheaper Indian alternatives with a different formula."],
 ];
 
 const LABELS = [
@@ -42,6 +42,12 @@ export default function HowItWorks() {
       <p className="mt-4 max-w-2xl text-sm text-stone-600">
         The score doesn't know how much of each ingredient a product contains, so two products with a
         high match can still feel or perform differently.
+      </p>
+      <h2 className="mb-2 mt-12 font-display text-2xl font-semibold">Prices and availability</h2>
+      <p className="max-w-2xl text-sm text-stone-600">
+        Most Indian prices and stock come from the brand's own store, on the date shown on the product
+        page. International prices are approximate. Links to Nykaa, Amazon and other platforms open a
+        search there, so check the price, seller and stock before you buy.
       </p>
     </>
   );

@@ -1,14 +1,15 @@
 import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { searchDupes } from "../api.js";
+import Matches from "../components/Matches.jsx";
 import { formatPrice, ProductGrid } from "../components/ProductCard.jsx";
 import ProductImage from "../components/ProductImage.jsx";
 import SearchBar from "../components/SearchBar.jsx";
-import { ErrorMessage, Loading, Notice } from "../components/Status.jsx";
+import { ErrorMessage, Loading } from "../components/Status.jsx";
 import { useLoad, usePageTitle } from "../hooks.js";
 
-/** The searched product, followed by its dupes. */
-function DupeSection({ product, dupes }) {
+/** The searched product, followed by its dupes or cheaper alternatives. */
+function DupeSection({ product, dupes, alternatives }) {
   return (
     <section className="space-y-4">
       <Link
@@ -29,14 +30,7 @@ function DupeSection({ product, dupes }) {
           </p>
         </div>
       </Link>
-      {dupes.length > 0 ? (
-        <ProductGrid products={dupes} />
-      ) : (
-        <Notice>
-          No close enough dupe yet. We only show cheaper products of the same type with similar
-          ingredients.
-        </Notice>
-      )}
+      <Matches dupes={dupes} alternatives={alternatives} />
     </section>
   );
 }
@@ -71,16 +65,21 @@ function Results({ data }) {
         </p>
       )}
       {data.match_type === "product" && (
-        <DupeSection product={data.matched_product} dupes={data.results} />
+        <DupeSection
+          product={data.matched_product}
+          dupes={data.results}
+          alternatives={data.alternatives}
+        />
       )}
       {data.match_type === "brand" && (
         <div className="space-y-12">
           {data.groups.map((group) => (
-            <DupeSection key={group.product.slug} product={group.product} dupes={group.dupes} />
+            <DupeSection key={group.product.slug} {...group} />
           ))}
         </div>
       )}
       {!isDupeSearch && <ProductGrid products={data.results} />}
+      {!isDupeSearch && data.message && <p className="text-stone-600">{data.message}</p>}
     </>
   );
 }

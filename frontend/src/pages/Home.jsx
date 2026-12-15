@@ -4,7 +4,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import { usePageTitle } from "../hooks.js";
 
 const QUICK_SEARCHES = [
-  "Rhode Skin", "CeraVe", "Laneige", "Snail Mucin", "Salicylic Acid", "Barrier Repair", "Hyperpigmentation",
+  "Rhode Skin", "CeraVe", "Laneige", "Snail Mucin", "Salicylic Acid", "Barrier Repair", "Sunscreen under 500",
 ];
 
 const SECTIONS = [

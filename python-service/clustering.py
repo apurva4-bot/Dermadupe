@@ -4,13 +4,16 @@ clustering.py
 Search and dupe matching for Dermadupe.
 
 Search: a query is resolved to one product, or to a list (a brand, product
-type, skin type, concern or ingredient). Typos are corrected word by word; if
-any word can't be recognised the search returns nothing rather than guessing.
+type, skin type, concern, ingredient, or any mix of them such as "sunscreen for
+oily skin under 500"). Typos are corrected word by word; if any word can't be
+recognised the search returns nothing rather than guessing.
 
 Dupes: a product's dupes are the same product type, cheaper, and at least
 MIN_SIMILARITY alike by cosine similarity of their TF-IDF ingredient vectors.
 Indian products come first; International ones appear only if no Indian
-product qualifies.
+product qualifies. If a product has no Indian dupe, "alternatives" lists
+cheaper Indian products of the same type that treat the same concerns,
+labelled separately because their ingredients differ.
 
 K-means groups products into ingredient families. It describes results
 ("same_family") and never hides them.
@@ -32,6 +35,8 @@ N_CLUSTERS = 7
 TOP_N_RESULTS = 4
 # Below ~0.30 the overlap in this dataset is generic (glycerin, hyaluronic acid).
 MIN_SIMILARITY = 0.30
+# Dupes scoring under half the best one only share filler next to a real match.
+RELATIVE_CUTOFF = 0.5
 TYPO_CUTOFF = 0.75
 
 # Different names for the same ingredient, so they count as a match.
@@ -40,27 +45,34 @@ INGREDIENT_SYNONYMS = [
     ("sodium hyaluronate", "hyaluronic acid"),
     ("ascorbic acid", "vitamin c"),
     ("tocopherol", "vitamin e"),
+    ("tocopheryl acetate", "vitamin e"),
     ("provitamin b5", "panthenol"),
     ("centella asiatica", "cica"),
     ("ceramides", "ceramide"),
-    ("peptides", "peptide"),
+    # palmitoyl tripeptide-1, oligopeptide-68, acetyl hexapeptide-8...
+    (r"(?:palmitoyl |acetyl )?[a-z]*peptides?(?: \d+)?", "peptide"),
+    ("houttuynia cordata", "heartleaf"),
+    ("aloe (?:vera|barbadensis)", "aloe"),
+    ("butyl methoxydibenzoylmethane", "avobenzone"),
+    ("ethylhexyl methoxycinnamate", "octinoxate"),
 ]
 # Multi-word ingredients kept as one term. Without this, "vitamin c" and
 # "vitamin e" both reduce to "vitamin".
 INGREDIENT_PHRASES = [
     "snail mucin", "vitamin c", "vitamin e", "green tea", "zinc oxide",
-    "titanium dioxide", "zinc pca", "alpha arbutin", "witch hazel",
+    "titanium dioxide", "zinc pca", "alpha arbutin", "witch hazel", "amino acids",
+    "caprylic capric triglyceride", "caprylic capric glycerides",
 ]
 FILLER_INGREDIENTS = ["water", "extract", "complex", "and", "of"]
 
 # Shown in "why it's a match".
 KEY_ACTIVES = [
     "snail mucin", "niacinamide", "hyaluronic acid", "vitamin c", "salicylic acid",
-    "glycolic acid", "azelaic acid", "tranexamic acid", "ferulic acid", "kojic acid",
-    "alpha arbutin", "ceramide", "peptide", "cica", "madecassoside", "green tea",
+    "glycolic acid", "lactic acid", "azelaic acid", "tranexamic acid", "ferulic acid", "kojic acid",
+    "alpha arbutin", "ceramide", "peptide", "cica", "madecassoside", "heartleaf", "green tea",
     "squalane", "shea butter", "panthenol", "allantoin", "vitamin e", "zinc pca",
     "zinc oxide", "titanium dioxide", "avobenzone", "homosalate", "octisalate",
-    "octocrylene",
+    "octocrylene", "octinoxate",
 ]
 SUGGESTED_INGREDIENTS = [
     "Niacinamide", "Snail Mucin", "Salicylic Acid", "Ceramide", "Vitamin C", "Cica",
@@ -73,15 +85,29 @@ CATEGORY_TERMS = {
     "Sunscreens": ["sunscreen", "spf", "spf 50", "sunscreen spf 50", "sun protection"],
     "Cleansers": ["cleanser", "face wash", "facial wash"],
     "Toners": ["toner"],
-    "Exfoliants": ["exfoliant", "exfoliator", "peel"],
+    "Exfoliants": ["exfoliant", "exfoliator"],
+    # Rinse-off peels are far stronger than leave-on exfoliants, so the two are never dupes.
+    "Peels": ["peel", "face peel", "chemical peel", "peeling solution"],
     "Essences": ["essence"],
     "Lip": ["lip", "lip care", "lip balm", "lip mask"],
 }
 # Essences are used like serums, so they can be dupes of each other.
 CATEGORY_GROUP = {"Essences": "Serums"}
+# Everyday words for concerns and what the dataset calls them.
+CONCERN_SYNONYMS = {
+    "pimple": "acne", "pimples": "acne", "pigmentation": "hyperpigmentation",
+    "dark spot": "hyperpigmentation", "dark spots": "hyperpigmentation",
+    "wrinkle": "anti aging", "wrinkles": "anti aging", "fine lines": "anti aging",
+    "pores": "pore care", "open pores": "pore care", "dull skin": "dullness",
+}
 
 # Words too common to identify a brand or product alone.
 GENERIC_WORDS = {"skin", "the", "co", "and", "key", "to", "at", "of", "for", "in", "with", "a"}
+# Removed from a search before matching: "cheap alternative to laneige lip mask".
+REQUEST_WORDS = re.compile(
+    r"\b(dupes?|(?:alternatives?|similar) (?:to|for|of)|alternatives?|cheap(?:er|est)?|affordable|best)\b"
+)
+BUDGET = re.compile(r"\b(?:under|below|within|upto|up to|less than) (?:rs |inr )?(\d+)(?: rs| inr| rupees)?\b")
 
 
 def normalize(text: str) -> str:
@@ -113,6 +139,16 @@ def has_phrase(phrase: str, text: str) -> bool:
 
 def singular(word: str) -> str:
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def split_query(query: str) -> Tuple[str, Optional[int]]:
+    """Normalize a query and separate its budget: "Serum under ₹1,000" -> ("serum", 1000)."""
+    q = normalize(re.sub(r"(?<=\d),(?=\d)", "", query))
+    budget = BUDGET.search(q)
+    if budget:
+        q = q.replace(budget[0], " ")
+    q = " ".join(REQUEST_WORDS.sub(" ", q).split())
+    return re.sub(r"^(?:for|of|to)\b|\b(?:for|of|to)$", "", q).strip(), int(budget[1]) if budget else None
 
 
 def match_label(similarity: float) -> str:
@@ -174,6 +210,7 @@ class DupeEngine:
                 words.update(text.split())
         for terms in CATEGORY_TERMS.values():
             words.update(" ".join(terms).split())
+        words.update(" ".join(CONCERN_SYNONYMS).split())
         return sorted(words)
 
     @staticmethod
@@ -220,18 +257,70 @@ class DupeEngine:
             found.sort(key=lambda p: not has_phrase(singular(q), self._index[p["_id"]]["full"]))
             return "ingredient", q.title(), found
 
-        found = self._where(lambda i: set(words) <= set(i["full"].split()))
+        named = self._where(lambda i: set(words) <= set(i["full"].split()))
+        found, mentions_brand = self._by_facets(words)
+        if found and not (mentions_brand and len(named) == 1):
+            found.sort(key=lambda p: p not in named)
+            return "products", q.title(), found
+
+        found = named
         if len(found) == 1:
             return "product", self._full_name(found[0]), found
         if found:
             return "products", q.title(), found
         return None
 
+    def _facet(self, phrase: str) -> Optional[set]:
+        """Ids of the products a phrase describes by type, skin type, concern or ingredient."""
+        for category, terms in CATEGORY_TERMS.items():
+            if phrase in terms or singular(phrase) in terms:
+                group = CATEGORY_GROUP.get(category, category)
+                return {
+                    p["_id"] for p in self.products
+                    if CATEGORY_GROUP.get(p["category"], p["category"]) == group
+                }
+        skin = phrase[:-5] if phrase.endswith(" skin") else phrase
+        concern = CONCERN_SYNONYMS.get(phrase, phrase)
+        ingredient = normalize_ingredients(phrase)
+        tests = [
+            lambda i: skin in i["skin_types"],
+            lambda i: any(has_phrase(concern, c) for c in i["concerns"]),
+            lambda i: has_phrase(ingredient, i["ingredients"]),
+        ]
+        for test in tests:
+            found = {p["_id"] for p in self._where(test)}
+            if found:
+                return found
+        return None
+
+    def _by_facets(self, words: List[str]) -> Tuple[List[Dict[str, Any]], bool]:
+        """Products fitting every part of a mixed query, and whether it named a brand.
+
+        Returns no products if any part isn't understood.
+        """
+        ids, mentions_brand, start = {p["_id"] for p in self.products}, False, 0
+        while start < len(words):
+            for end in range(min(len(words), start + 4), start, -1):  # longest phrase first
+                phrase = " ".join(words[start:end])
+                if phrase in GENERIC_WORDS:
+                    break
+                brand = {p["_id"] for p in self._where(lambda i: phrase == i["brand"] or (
+                    phrase in i["brand"].split() and phrase not in GENERIC_WORDS))}
+                found = brand or self._facet(phrase)
+                if found:
+                    ids &= found
+                    mentions_brand = mentions_brand or bool(brand)
+                    break
+            else:
+                return [], mentions_brand
+            start = end
+        return [p for p in self.products if p["_id"] in ids], mentions_brand
+
     def _correct(self, q: str) -> Optional[str]:
         """Fix typos word by word. None if any word can't be recognised."""
         corrected = []
         for word in q.split():
-            if word in self._vocabulary:
+            if word in self._vocabulary or word in GENERIC_WORDS:
                 corrected.append(word)
                 continue
             # Typos rarely change the first letter; without this "olay" becomes "play".
@@ -250,8 +339,10 @@ class DupeEngine:
         return f"{product['brand']} {product['name']}"
 
     def find_dupes(self, query: str, top_n: int = TOP_N_RESULTS) -> Dict[str, Any]:
-        q = normalize(query)
+        q, budget = split_query(query)
         match, did_you_mean = self._resolve(q), None
+        if not q and budget:
+            match = "products", "All products", self.products
         if match is None:
             corrected = self._correct(q)
             if corrected and corrected != q:
@@ -264,6 +355,7 @@ class DupeEngine:
             "label": None,
             "matched_product": None,
             "results": [],
+            "alternatives": [],
             "groups": [],
             "did_you_mean": did_you_mean,
             "fallback_used": None,
@@ -274,12 +366,18 @@ class DupeEngine:
             return response
 
         match_type, label, products = match
+        if budget and match_type != "product":
+            products = [p for p in products if p["price_inr"] <= budget]
+            label = f"{label} under ₹{budget:,}"
+            match_type = "products" if match_type == "brand" else match_type
+            if not products:
+                response["message"] = f"Nothing in our list matches '{query}' at that price."
         response.update(match_type=match_type, label=label)
 
         if match_type == "product":
             source = products[0]
             response["matched_product"] = self.public(source)
-            response["results"] = self.dupes_for(source, top_n)
+            response["results"], response["alternatives"] = self.matches_for(source, top_n, budget)
             if not response["results"]:
                 response["message"] = self.no_dupe_message(source)
             elif response["results"][0]["origin"] == "Indian":
@@ -287,7 +385,10 @@ class DupeEngine:
             else:
                 response["fallback_used"] = "international_match"
         elif match_type == "brand":
-            groups = [{"product": self.public(p), "dupes": self.dupes_for(p, top_n)} for p in products]
+            groups = []
+            for p in products:
+                dupes, alternatives = self.matches_for(p, top_n)
+                groups.append({"product": self.public(p), "dupes": dupes, "alternatives": alternatives})
             response["groups"] = sorted(groups, key=lambda g: not g["dupes"])  # dupes first
             response["results"] = [self.public(p) for p in products]
         else:
@@ -298,29 +399,57 @@ class DupeEngine:
 
     # ---- dupes ----------------------------------------------------------
 
-    def dupes_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS) -> List[Dict[str, Any]]:
+    def _cheaper_same_type(self, source: Dict[str, Any], budget: Optional[int]):
+        """(product, similarity) for every cheaper product of the same type."""
         def group(p):
             return CATEGORY_GROUP.get(p["category"], p["category"])
 
-        scored = [
+        limit = source["price_inr"] - 1 if budget is None else min(budget, source["price_inr"] - 1)
+        return [
             (p, round(float(self.similarity[source["_id"], p["_id"]]), 4))
             for p in self.products
-            if p["_id"] != source["_id"]
-            and group(p) == group(source)
-            and p["price_inr"] < source["price_inr"]
+            if p["_id"] != source["_id"] and group(p) == group(source) and p["price_inr"] <= limit
         ]
-        scored = [(p, s) for p, s in scored if s >= MIN_SIMILARITY]
-        indian = [(p, s) for p, s in scored if p["origin"] == "Indian"]
-        ranked = sorted(indian or scored, key=lambda x: (-x[1], x[0]["price_inr"]))
+
+    def _present(self, source: Dict[str, Any], scored) -> List[Dict[str, Any]]:
         return [
             {**self.public(p), "similarity": s, "explanation": self._explain(source, p, s)}
-            for p, s in ranked[:top_n]
+            for p, s in scored
         ]
+
+    def dupes_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS,
+                  budget: Optional[int] = None) -> List[Dict[str, Any]]:
+        scored = [(p, s) for p, s in self._cheaper_same_type(source, budget) if s >= MIN_SIMILARITY]
+        indian = [(p, s) for p, s in scored if p["origin"] == "Indian"]
+        ranked = sorted(indian or scored, key=lambda x: (-x[1], x[0]["price_inr"]))
+        ranked = [(p, s) for p, s in ranked if s >= ranked[0][1] * RELATIVE_CUTOFF]
+        return self._present(source, ranked[:top_n])
+
+    def alternatives_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS,
+                         budget: Optional[int] = None) -> List[Dict[str, Any]]:
+        """Cheaper Indian products of the same type for the same concerns, closest first."""
+        def shared_concerns(p):
+            return len(set(p["concerns"]) & set(source["concerns"]))
+
+        options = [
+            (p, s) for p, s in self._cheaper_same_type(source, budget)
+            if p["origin"] == "Indian" and shared_concerns(p)
+        ]
+        options.sort(key=lambda x: (-shared_concerns(x[0]), -x[1], x[0]["price_inr"]))
+        return self._present(source, options[:top_n])
+
+    def matches_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS,
+                    budget: Optional[int] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        """(dupes, alternatives); there are alternatives only when no dupe is Indian."""
+        dupes = self.dupes_for(source, top_n, budget)
+        if any(d["origin"] == "Indian" for d in dupes):
+            return dupes, []
+        return dupes, self.alternatives_for(source, top_n, budget)
 
     def no_dupe_message(self, source: Dict[str, Any]) -> str:
         return (
-            f"We haven't found a close enough dupe for {self._full_name(source)} yet. We only show "
-            "cheaper products of the same type with similar ingredients."
+            f"We haven't found a close enough dupe for {self._full_name(source)} yet. A dupe has to be "
+            "cheaper, the same type of product, and similar in ingredients."
         )
 
     def _explain(self, source: Dict[str, Any], dupe: Dict[str, Any], similarity: float) -> Dict[str, Any]:
