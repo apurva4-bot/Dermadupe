@@ -28,7 +28,7 @@ const PRODUCT_TYPES = [
     text: "Balms, oils, masks and glossy tints.",
     categories: ["Lip"],
     image: "/images/lips.svg",
-    background: "#f0d8c6",
+    background: "#f6cfa8",
   },
   {
     slug: "serums",
