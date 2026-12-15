@@ -20,29 +20,35 @@ async function seed() {
     process.exit(1);
   }
 
-  await mongoose.connect(uri);
-  console.log("Connected to MongoDB Atlas.");
-
   const raw = fs.readFileSync(DATA_PATH, "utf-8");
-  const products = JSON.parse(raw);
+  const products = JSON.parse(raw).map((p) => new Product(p));
+  if (products.length === 0) {
+    throw new Error("No products in the data file; existing products were not touched.");
+  }
 
-  await Product.deleteMany({});
-  console.log("Cleared existing products.");
+  // Validate everything before connecting, so bad data can't affect the database.
+  for (const product of products) {
+    const invalid = product.validateSync();
+    if (invalid) {
+      throw new Error(`Invalid product "${product.brand} ${product.name}": ${invalid.message}`);
+    }
+  }
 
-  // Map "Lip" / "Massage Tools" category strings exactly as in mock data
-  const inserted = await Product.insertMany(
-    products.map((p) => ({
-      name: p.name,
-      brand: p.brand,
-      category: p.category,
-      origin: p.origin,
-      price_usd: p.price_usd,
-      ingredients: p.ingredients,
-      image: p.image,
-    }))
-  );
+  await mongoose.connect(uri);
+  console.log("Connected to MongoDB.");
 
-  console.log(`Seeded ${inserted.length} products into MongoDB Atlas.`);
+  // Insert the new products before removing the old ones, so a failed insert
+  // never leaves the collection empty.
+  const newIds = products.map((p) => p._id);
+  try {
+    await Product.insertMany(products);
+  } catch (err) {
+    await Product.deleteMany({ _id: { $in: newIds } });
+    throw err;
+  }
+  const { deletedCount } = await Product.deleteMany({ _id: { $nin: newIds } });
+
+  console.log(`Seeded ${products.length} products, replaced ${deletedCount} old ones.`);
   await mongoose.disconnect();
   process.exit(0);
 }
