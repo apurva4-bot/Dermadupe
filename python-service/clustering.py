@@ -127,6 +127,8 @@ CONCERN_SYNONYMS = {
 
 # Words too common to identify a brand or product alone.
 GENERIC_WORDS = {"skin", "the", "co", "and", "key", "to", "at", "of", "for", "in", "with", "a"}
+# Words in brand names that people also search for on their own, such as "makeup" (Milk Makeup).
+COMMON_BRAND_WORDS = GENERIC_WORDS | {"makeup", "milk", "by", "cosmetics"}
 # Removed from a search before matching: "cheap alternative to laneige lip mask".
 REQUEST_WORDS = re.compile(
     r"\b(dupes?|(?:alternatives?|similar) (?:to|for|of)|alternatives?|cheap(?:er|est)?|affordable|best)\b"
@@ -256,7 +258,9 @@ class DupeEngine:
         if exact:
             return "product", self._full_name(exact[0]), exact[:1]
 
-        brand = self._where(lambda i: set(words) <= set(i["brand"].split()))
+        brand = self._where(lambda i: q == i["brand"])
+        if not brand and not COMMON_BRAND_WORDS.issuperset(words):
+            brand = self._where(lambda i: set(words) <= set(i["brand"].split()))
         if brand:
             names = {p["brand"] for p in brand}  # "fenty" covers Fenty Skin, Beauty and Hair
             return "brand", names.pop() if len(names) == 1 else q.title(), brand

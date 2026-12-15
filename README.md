@@ -40,8 +40,8 @@ Pages live in `frontend/src/pages` and are registered in `frontend/src/App.jsx`.
 
 The product-type pages (`/types/lips`, `/types/foundation`...) are listed in
 `frontend/src/productTypes.js`, with their text, picture and product categories. The pictures are in
-`frontend/public/images`. `foundation.svg` was drawn for this site.
-`lips.webp` is by the artist who signs as pinkpeach; keep the signature and the credit. Check that you
+`frontend/public/images`. `toners.svg`, `lips.svg` and `foundation.svg`
+were drawn for this site. Check that you
 have permission to use the illustrations before promoting the site.
 
 Product photos load from each brand's own website (`image`), next to a link to the source

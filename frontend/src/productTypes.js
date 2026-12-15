@@ -1,7 +1,17 @@
 // The product-type pages at /types/<slug>, in the order the home page and menu show them.
 // `background` matches the edge of the picture, `position` is the part to keep when cropped,
 // and `fit: "contain"` shows the whole picture instead.
+// `onHomeGrid: false` leaves a type out of the home grid: foundation has its own section there.
 const PRODUCT_TYPES = [
+  {
+    slug: "toners-exfoliators",
+    title: "Toners & exfoliators",
+    text: "Toners, leave-on acids and rinse-off peels.",
+    categories: ["Toners", "Exfoliants", "Peels"],
+    image: "/images/toners.svg",
+    background: "#f3ddd0",
+    position: "50% 45%",
+  },
   {
     slug: "foundation",
     title: "Foundation & skin tints",
@@ -10,16 +20,15 @@ const PRODUCT_TYPES = [
     categories: ["Foundation"],
     image: "/images/foundation.svg",
     background: "#f1e2d2",
+    onHomeGrid: false,
   },
   {
     slug: "lips",
     title: "Lips",
     text: "Balms, oils, masks and glossy tints.",
     categories: ["Lip"],
-    image: "/images/lips.webp",
-    background: "#e3c3a3",
-    position: "50% 66%", // keeps the artist's signature in view
-    credit: "pinkpeach",
+    image: "/images/lips.svg",
+    background: "#f0d8c6",
   },
   {
     slug: "serums",
@@ -82,12 +91,6 @@ const PRODUCT_TYPES = [
     image: "/images/hair-care.webp",
     background: "#e3d3b4",
     position: "50% 30%",
-  },
-  {
-    slug: "toners-exfoliators",
-    title: "Toners & exfoliators",
-    text: "Toners, leave-on acids and rinse-off peels.",
-    categories: ["Toners", "Exfoliants", "Peels"],
   },
 ];
 

@@ -117,7 +117,7 @@ function DupePair({ product, dupe }) {
 
 export default function Home() {
   usePageTitle();
-  const pictured = PRODUCT_TYPES.filter((type) => type.image);
+  const tiles = PRODUCT_TYPES.filter((type) => type.onHomeGrid !== false);
   return (
     <div className="space-y-16 sm:space-y-20">
       <Hero />
@@ -125,23 +125,13 @@ export default function Home() {
       <section>
         <SectionHeading title="What are you looking for?">Pick a type to see every product.</SectionHeading>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5">
-          {pictured.map((type, i) => (
+          {tiles.map((type, i) => (
             // The first tile is wide on phones so nine tiles fill two columns evenly.
             <TypeTile key={type.slug} type={type} className={i === 0 ? "col-span-2 sm:col-span-1" : ""} />
           ))}
         </div>
         <p className="mt-5 text-sm text-stone-600">
           Also see{" "}
-          {PRODUCT_TYPES.filter((type) => !type.image).map((type) => (
-            <Link
-              key={type.slug}
-              to={`/types/${type.slug}`}
-              className="font-medium text-amber-900 underline"
-            >
-              {type.title.toLowerCase()}
-            </Link>
-          ))}
-          ,{" "}
           <Link to="/brands" className="font-medium text-amber-900 underline">
             all brands
           </Link>{" "}
