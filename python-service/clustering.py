@@ -11,9 +11,9 @@ recognised the search returns nothing rather than guessing.
 Dupes: a product's dupes are the same product type, cheaper, and at least
 MIN_SIMILARITY alike by cosine similarity of their TF-IDF ingredient vectors.
 Indian products come first; International ones appear only if no Indian
-product qualifies. If a product has no Indian dupe, "alternatives" lists
-cheaper Indian products of the same type that treat the same concerns,
-labelled separately because their ingredients differ.
+product qualifies. If there are few Indian dupes, "alternatives" adds cheaper
+Indian products of the same type that treat the same concerns, labelled
+separately because their ingredients differ.
 
 K-means groups products into ingredient families. It describes results
 ("same_family") and never hides them.
@@ -46,8 +46,10 @@ INGREDIENT_SYNONYMS = [
     ("ascorbic acid", "vitamin c"),
     ("tocopherol", "vitamin e"),
     ("tocopheryl acetate", "vitamin e"),
-    ("provitamin b5", "panthenol"),
+    ("(?:pro)?vitamin b5", "panthenol"),
     ("centella asiatica", "cica"),
+    ("gotukola", "cica"),
+    ("camellia sinensis", "green tea"),
     ("ceramides", "ceramide"),
     # palmitoyl tripeptide-1, oligopeptide-68, acetyl hexapeptide-8...
     (r"(?:palmitoyl |acetyl )?[a-z]*peptides?(?: \d+)?", "peptide"),
@@ -440,11 +442,11 @@ class DupeEngine:
 
     def matches_for(self, source: Dict[str, Any], top_n: int = TOP_N_RESULTS,
                     budget: Optional[int] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-        """(dupes, alternatives); there are alternatives only when no dupe is Indian."""
+        """(dupes, alternatives), with enough alternatives to offer top_n Indian products in all."""
         dupes = self.dupes_for(source, top_n, budget)
-        if any(d["origin"] == "Indian" for d in dupes):
-            return dupes, []
-        return dupes, self.alternatives_for(source, top_n, budget)
+        found = {d["slug"] for d in dupes if d["origin"] == "Indian"}
+        alternatives = self.alternatives_for(source, top_n, budget)
+        return dupes, [a for a in alternatives if a["slug"] not in found][:top_n - len(found)]
 
     def no_dupe_message(self, source: Dict[str, Any]) -> str:
         return (

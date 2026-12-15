@@ -56,7 +56,7 @@ def cluster_suggest(q: str = Query(..., min_length=1, description="Query string 
 def cluster_search(q: str = Query(..., min_length=1, description="Product, brand, concern, or ingredient name")):
     """
     A product search returns `matched_product` with its dupes in `results`, and cheaper products for
-    the same concerns in `alternatives` if none of the dupes are Indian. A brand search returns
+    the same concerns in `alternatives` if there are few Indian dupes. A brand search returns
     `groups`, each of the brand's products with its dupes. Concern, ingredient, category and
     skin-type searches list every fitting product in `results`.
     """
